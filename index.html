@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StreamSavvy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: two-column workbench. Inputs on the left, a monthly "bill" receipt on the right that recomputes live. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --sunken: #e9edf3;
+  --fg: #141a24;
+  --muted: #5b6577;
+  --line: #d5dbe5;
+  --accent: #2340d8;
+  --accent-soft: #e3e8ff;
+  --save: #11805a;
+  --save-soft: #dcf3e8;
+  --warn: #9a5b00;
+  --warn-soft: #fbefd9;
+  --cancel: #b4233c;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b24; --sunken: #1e2430; --fg: #e8ecf3; --muted: #97a1b3; --line: #2b3342;
+  --accent: #8197ff; --accent-soft: #232c55; --save: #45cf94; --save-soft: #173528; --warn: #f0b860; --warn-soft: #3a2c14; --cancel: #ff7d92;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b24; --sunken: #1e2430; --fg: #e8ecf3; --muted: #97a1b3; --line: #2b3342;
+  --accent: #8197ff; --accent-soft: #232c55; --save: #45cf94; --save-soft: #173528; --warn: #f0b860; --warn-soft: #3a2c14; --cancel: #ff7d92;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.02em; margin: 0; }
+.brand span { color: var(--accent); }
+.tagline { color: var(--muted); margin: 2px 0 0; max-width: 60ch; }
+.stamp { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px dashed var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.col { display: grid; gap: 16px; min-width: 0; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.hint { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+.example { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--warn-soft); color: var(--warn); border-radius: var(--r); padding: 10px 14px; font-size: 13.5px; }
+
+/* subscription rows */
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 112px 34px; gap: 8px; align-items: center; }
+.row .cov { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: -4px; }
+select, input[type="number"] { font: inherit; color: var(--fg); background: var(--sunken); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+.money { position: relative; }
+.money::before { content: "$"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.money input { padding-left: 22px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+button { font: inherit; cursor: pointer; }
+.icon-btn { background: none; border: 1px solid transparent; color: var(--muted); border-radius: 8px; height: 36px; font-size: 18px; line-height: 1; }
+.icon-btn:hover { color: var(--cancel); border-color: var(--line); }
+.btn { background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+.btn.ghost { background: none; border: 1px solid currentColor; padding: 5px 10px; font-size: 13px; }
+.btn:hover { filter: brightness(0.97); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.total-line { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-weight: 600; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* chips */
+.chipgroup { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip.have { opacity: .45; cursor: default; }
+.want-tiers { display: grid; gap: 8px; margin-top: 12px; }
+.want-tier { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 14px; }
+
+/* receipt */
+.receipt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 20px 18px; position: relative; }
+.results { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 16px; min-width: 0; }
+@media (max-width: 880px) { .results { position: static; } }
+.verdict { font-family: var(--display); font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; margin: 4px 0 6px; text-wrap: balance; }
+.verdict .s { color: var(--save); }
+.sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+.lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 14px; }
+.tag { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.tag.keep { background: var(--sunken); color: var(--muted); }
+.tag.switch { background: var(--accent-soft); color: var(--accent); }
+.tag.add { background: var(--save-soft); color: var(--save); }
+.tag.cancel { background: transparent; color: var(--cancel); border: 1px solid currentColor; }
+.tag.credit { background: var(--save-soft); color: var(--save); }
+.line .lbl { min-width: 0; }
+.line .meta { display: block; font-size: 12px; color: var(--muted); }
+.line .price { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.line.cancelled .lbl, .line.cancelled .price { text-decoration: line-through; color: var(--muted); }
+.conf { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 4px; vertical-align: 1px; }
+.conf.confirmed { background: var(--save); }
+.conf.single { background: var(--accent); }
+.conf.estimate { background: var(--warn); }
+.tot { display: grid; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--line); font-size: 14px; }
+.tot div { display: flex; justify-content: space-between; gap: 12px; }
+.tot .big { font-weight: 700; font-size: 16px; }
+.tot .s { color: var(--save); font-weight: 600; }
+.tot .up { color: var(--cancel); font-weight: 600; }
+
+.ideas { display: grid; gap: 10px; }
+.idea { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; background: var(--surface); }
+.idea-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.idea-head b { font-weight: 600; }
+.idea .amt { font-family: var(--mono); color: var(--save); white-space: nowrap; font-weight: 500; }
+.idea p { margin: 0; font-size: 13px; color: var(--muted); }
+.deadline { font-family: var(--mono); font-size: 11.5px; color: var(--warn); }
+.empty { color: var(--muted); font-size: 14px; margin: 0; }
+
+footer { margin-top: 32px; color: var(--muted); font-size: 12.5px; display: grid; gap: 8px; max-width: 80ch; }
+footer a { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (prefers-reduced-motion: no-preference) { .verdict, .line { transition: color .2s; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="brand">Stream<span>Savvy</span></h1>
+      <p class="tagline">Tell us what you stream and what you pay. We find the bundles, perks and promos that get you the same shows for less.</p>
+    </div>
+    <span class="stamp" id="stamp">US prices · loading…</span>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <div class="example" id="exampleBanner" hidden>
+        <span>This is an example setup. Replace it with your own subscriptions.</span>
+        <button class="btn ghost" id="clearBtn" type="button">Start from scratch</button>
+      </div>
+
+      <section class="panel" aria-labelledby="h-have">
+        <h2 id="h-have">What you pay for now</h2>
+        <p class="hint">Pick each plan or bundle you pay for, then type what you actually pay per month (with tax, promos, whatever is on the bill).</p>
+        <div class="rows" id="rows"></div>
+        <div style="margin-top:10px"><button class="btn" id="addRow" type="button">+ Add a subscription</button></div>
+        <div class="total-line"><span>You pay</span><span class="num" id="paidTotal">$0.00/mo</span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-acct">
+        <h2 id="h-acct">Memberships, carriers and cards you have</h2>
+        <p class="hint">Many of these quietly include streaming. Tap any you already have.</p>
+        <div class="chipgroup" id="accounts"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-want">
+        <h2 id="h-want">Services you're thinking about</h2>
+        <p class="hint">We'll find the cheapest way to add them on top of what you already have.</p>
+        <div class="chips" id="wants"></div>
+        <div class="want-tiers" id="wantTiers"></div>
+      </section>
+    </div>
+
+    <div class="results" id="results" aria-live="polite">
+      <div class="receipt"><p class="empty">Loading prices…</p></div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(() => {
+  const fmt = n => "$" + (Math.round(n * 100) / 100).toFixed(2);
+  const STORE = "streamsavvy:v1";
+  let D, CAT = {}, SVC = {}, ACCT = {};
+  let state;
+
+  const EXAMPLE = {
+    example: true,
+    rows: [
+      { key: "netflix-std", paid: 19.99 },
+      { key: "disney-prem", paid: 21.49 },
+      { key: "hulu-noads", paid: 21.49 },
+      { key: "hbomax-std", paid: 18.49 },
+      { key: "peacock-prem", paid: 12.99 }
+    ],
+    accounts: ["amazonPrime"],
+    wants: { appletv: 2 }
+  };
+
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.rows) return s; } catch (e) {}
+    return JSON.parse(JSON.stringify(EXAMPLE));
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  // ---------- catalog ----------
+  function buildCatalog() {
+    for (const s of D.services) {
+      SVC[s.id] = s;
+      for (const p of s.plans) {
+        CAT[p.id] = { key: p.id, kind: "plan", label: `${s.name} ${p.name}`, cost: p.price, covers: { [s.id]: p.level }, credits: s.credits || [], src: p.src, conf: p.confidence };
+        if (p.annual) CAT[p.id + "-yr"] = { key: p.id + "-yr", kind: "plan", label: `${s.name} ${p.name}`, cost: p.annual / 12, billing: `billed yearly at ${fmt(p.annual)}`, covers: { [s.id]: p.level }, credits: s.credits || [], src: p.src, conf: p.confidence, base: p.id };
+      }
+    }
+    for (const b of D.bundles) CAT[b.id] = { key: b.id, kind: "bundle", label: b.name, cost: b.price, covers: b.covers, credits: b.credits || [], src: b.src, conf: b.confidence, note: b.note };
+    for (const p of D.perks) CAT[p.id] = { key: p.id, kind: "perk", label: p.name, cost: p.price, covers: p.covers, credits: [], requires: p.requires, exclusive: p.exclusive, src: p.src, conf: p.confidence, note: p.note };
+    for (const a of D.accounts) ACCT[a.id] = a;
+  }
+
+  // ---------- solver: cheapest set of options covering every need ----------
+  function solve(needs, accounts) {
+    const ids = Object.keys(needs);
+    const n = ids.length, FULL = (1 << n) - 1;
+    if (!n) return { cost: 0, picks: [] };
+    const avail = Object.values(CAT).filter(o => o.kind !== "perk" || accounts.has(o.requires));
+    const withMask = [];
+    for (const o of avail) {
+      let m = 0;
+      ids.forEach((s, i) => { if ((o.covers[s] || 0) >= needs[s]) m |= 1 << i; });
+      if (m) withMask.push({ o, m });
+    }
+    // exclusive groups (e.g. Walmart+ lets you pick one service): try each choice
+    const groups = {};
+    for (const x of withMask) if (x.o.exclusive) (groups[x.o.exclusive] ||= []).push(x);
+    const gKeys = Object.keys(groups);
+    let combos = [[]];
+    for (const g of gKeys) combos = combos.flatMap(c => [c, ...groups[g].map(x => [...c, x])]);
+    let best = null;
+    for (const combo of combos) {
+      const pool = withMask.filter(x => !x.o.exclusive).concat(combo);
+      const dp = new Array(FULL + 1).fill(Infinity), from = new Array(FULL + 1);
+      dp[0] = 0;
+      for (let mask = 0; mask <= FULL; mask++) {
+        if (dp[mask] === Infinity) continue;
+        for (const x of pool) {
+          const nm = mask | x.m;
+          if (nm === mask) continue;
+          const c = dp[mask] + x.o.cost;
+          if (c < dp[nm] - 1e-9) { dp[nm] = c; from[nm] = [mask, x.o]; }
+        }
+      }
+      if (dp[FULL] === Infinity) continue;
+      if (!best || dp[FULL] < best.cost - 1e-9) {
+        const picks = []; let m = FULL;
+        while (m) { const [pm, o] = from[m]; picks.push(o); m = pm; }
+        best = { cost: dp[FULL], picks: picks.reverse() };
+      }
+    }
+    return best || { cost: Infinity, picks: [] };
+  }
+
+  // card credits: narrowest card first, each capped by remaining eligible spend
+  function applyCredits(items, accounts) {
+    const remaining = items.map(i => i.cost);
+    const out = [];
+    const cards = D.cardCredits.filter(c => accounts.has(c.card)).sort((a, b) => a.monthly - b.monthly);
+    for (const c of cards) {
+      let left = c.monthly, used = 0;
+      items.forEach((it, idx) => {
+        if (!it.credits || !it.credits.includes(c.card) || left <= 0) return;
+        const take = Math.min(left, remaining[idx]);
+        remaining[idx] -= take; left -= take; used += take;
+      });
+      if (used > 0.004) out.push({ label: c.label, amount: used, note: c.note });
+    }
+    return out;
+  }
+  const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+
+  function evaluate(needs, accounts) {
+    const r = solve(needs, accounts);
+    const credits = applyCredits(r.picks, accounts);
+    return { ...r, credits, net: r.cost - sum(credits, c => c.amount) };
+  }
+
+  // ---------- derived needs ----------
+  function haveNeeds() {
+    const needs = {};
+    for (const r of state.rows) { const o = CAT[r.key]; if (!o) continue; for (const [s, l] of Object.entries(o.covers)) needs[s] = Math.max(needs[s] || 0, l); }
+    return needs;
+  }
+  function allNeeds() {
+    const needs = { ...haveNeeds() };
+    for (const [s, l] of Object.entries(state.wants)) needs[s] = Math.max(needs[s] || 0, l);
+    return needs;
+  }
+  const accountsSet = () => new Set(state.accounts);
+
+  // ---------- rendering inputs ----------
+  const $ = id => document.getElementById(id);
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  function optionSelect(selected) {
+    let h = "";
+    for (const s of D.services) {
+      h += `<optgroup label="${esc(s.name)}">`;
+      for (const p of s.plans) h += `<option value="${p.id}"${p.id === selected ? " selected" : ""}>${esc(s.name)} · ${esc(p.name)} (${fmt(p.price)})</option>`;
+      h += "</optgroup>";
+    }
+    h += `<optgroup label="Bundles">`;
+    for (const b of D.bundles) h += `<option value="${b.id}"${b.id === selected ? " selected" : ""}>${esc(b.name)} (${fmt(b.price)})</option>`;
+    return h + "</optgroup>";
+  }
+  function coverText(o) {
+    return Object.entries(o.covers).map(([s, l]) => SVC[s].name + (levelName(s, l) ? ` (${levelName(s, l)})` : "")).join(", ");
+  }
+  function levelName(s, l) {
+    const p = SVC[s].plans.find(p => p.level === l);
+    return SVC[s].plans.length > 1 && p ? p.name.replace(/\s*\(.*\)/, "") : "";
+  }
+
+  function renderRows() {
+    $("rows").innerHTML = state.rows.map((r, i) => {
+      const o = CAT[r.key];
+      return `<div class="row">
+        <select id="row-sel-${i}" data-i="${i}" aria-label="Subscription ${i + 1}">${optionSelect(r.key)}</select>
+        <div class="money"><input id="row-paid-${i}" data-i="${i}" type="number" min="0" step="0.01" inputmode="decimal" value="${r.paid}" aria-label="Monthly price paid"></div>
+        <button class="icon-btn" type="button" data-rm="${i}" aria-label="Remove">×</button>
+        ${o && o.kind === "bundle" ? `<div class="cov">Covers ${esc(coverText(o))}</div>` : ""}
+      </div>`;
+    }).join("") || `<p class="empty">No subscriptions yet. Add the first one.</p>`;
+    $("paidTotal").textContent = fmt(sum(state.rows, r => +r.paid || 0)) + "/mo";
+  }
+
+  function renderAccounts() {
+    const groups = {};
+    for (const a of D.accounts) (groups[a.group] ||= []).push(a);
+    $("accounts").innerHTML = Object.entries(groups).map(([g, list]) => `<div><div class="eyebrow">${esc(g)}</div><div class="chips">${
+      list.map(a => `<button type="button" class="chip" data-acct="${a.id}" aria-pressed="${state.accounts.includes(a.id)}">${esc(a.name)}</button>`).join("")
+    }</div></div>`).join("");
+  }
+
+  function renderWants() {
+    const have = haveNeeds();
+    $("wants").innerHTML = D.services.map(s => {
+      const h = s.id in have;
+      return `<button type="button" class="chip${h ? " have" : ""}" data-want="${s.id}" aria-pressed="${s.id in state.wants}" ${h ? 'disabled title="You already have this"' : ""}>${esc(s.name)}</button>`;
+    }).join("");
+    $("wantTiers").innerHTML = Object.entries(state.wants).filter(([s]) => SVC[s] && SVC[s].plans.length > 1).map(([s, l]) => {
+      const opts = SVC[s].plans.map(p => `<option value="${p.level}"${p.level === l ? " selected" : ""}>${esc(p.name)} or better</option>`).join("");
+      return `<label class="want-tier"><span>${esc(SVC[s].name)}</span><select id="want-${s}" data-wantlvl="${s}">${opts}</select></label>`;
+    }).join("");
+  }
+
+  // ---------- rendering results ----------
+  function lineHTML(tag, label, meta, price, extra = "") {
+    return `<li class="line ${extra}"><span class="tag ${tag}">${tag}</span><span class="lbl">${label}${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="price">${price}</span></li>`;
+  }
+  function conf(o) { return o.conf ? `<span class="conf ${o.conf}" title="${o.conf === "confirmed" ? "Price confirmed by 2+ sources" : o.conf === "single" ? "Price from one source" : "Estimate, needs verification"}"></span>` : ""; }
+
+  function planLines(res) {
+    const current = new Set(state.rows.map(r => r.key));
+    const used = new Set();
+    let h = "";
+    for (const o of res.picks) {
+      const base = o.base || o.key;
+      let tag = "add";
+      if (current.has(o.key)) { tag = "keep"; used.add(o.key); }
+      else if (current.has(base)) { tag = "switch"; used.add(base); }
+      else if (state.rows.some(r => CAT[r.key] && Object.keys(CAT[r.key].covers).some(s => s in o.covers))) tag = "switch";
+      const metaBits = [];
+      if (o.billing) metaBits.push(o.billing);
+      if (o.kind === "perk") metaBits.push(`needs ${ACCT[o.requires].name}`);
+      if (o.kind !== "plan") metaBits.push(coverText(o));
+      if (o.note) metaBits.push(o.note);
+      h += lineHTML(tag, esc(o.label) + conf(o), esc(metaBits.join(" · ")), o.cost === 0 ? "included" : fmt(o.cost));
+    }
+    for (const c of res.credits) h += lineHTML("credit", esc(c.label), esc(c.note), "−" + fmt(c.amount));
+    for (const r of state.rows) {
+      if (used.has(r.key) || res.picks.some(o => o.key === r.key)) continue;
+      const o = CAT[r.key]; if (!o) continue;
+      h += lineHTML("cancel", esc(o.label), "", fmt(+r.paid || 0), "cancelled");
+    }
+    return h;
+  }
+
+  function currentNet(accounts) {
+    const items = state.rows.map(r => ({ cost: +r.paid || 0, credits: (CAT[r.key] || {}).credits || [] }));
+    const gross = sum(items, i => i.cost);
+    return { gross, net: gross - sum(applyCredits(items, accounts), c => c.amount) };
+  }
+
+  function render() {
+    renderRows(); renderAccounts(); renderWants();
+    $("exampleBanner").hidden = !state.example;
+    save();
+
+    const acc = accountsSet();
+    const cur = currentNet(acc);
+    const hasWants = Object.keys(state.wants).length > 0;
+    const needs = allNeeds();
+    const main = evaluate(needs, acc);
+    const out = [];
+
+    if (!Object.keys(needs).length) {
+      $("results").innerHTML = `<div class="receipt"><p class="empty">Add a subscription or pick a service you want, and your best setup shows up here.</p></div>`;
+      return;
+    }
+
+    // headline
+    let verdict, sub;
+    if (hasWants) {
+      const wantNames = Object.keys(state.wants).map(s => SVC[s].name).join(", ");
+      const delta = main.net - cur.net;
+      const naive = sum(Object.entries(state.wants), ([s, l]) => Math.min(...SVC[s].plans.filter(p => p.level >= l).map(p => p.price)));
+      verdict = delta <= 0
+        ? `Add ${esc(wantNames)} and still <span class="s">save ${fmt(-delta)}/mo</span>`
+        : `Add ${esc(wantNames)} for just <span class="s">${fmt(delta)}/mo more</span>`;
+      sub = `Signing up separately would add ${fmt(naive)}/mo. Here is the cheapest way to get everything you have plus what you want.`;
+    } else {
+      const s = cur.net - main.net;
+      verdict = s > 0.5 ? `You could <span class="s">save ${fmt(s)}/mo</span>, or ${fmt(s * 12)} a year` : `You're already on the best deal we know of`;
+      sub = s > 0.5 ? "Same services at the same quality or better. Here is what to change." : "Nothing cheaper covers the same services at the same quality. Check the ideas below.";
+    }
+    out.push(`<div class="receipt">
+      <div class="eyebrow">Your best setup</div>
+      <p class="verdict">${verdict}</p>
+      <p class="sub">${sub}</p>
+      <ul class="lines">${planLines(main)}</ul>
+      <div class="tot">
+        <div><span>You pay now</span><span class="num">${fmt(cur.net)}/mo</span></div>
+        <div class="big"><span>New monthly total</span><span class="num">${fmt(main.net)}/mo</span></div>
+        <div class="${main.net <= cur.net ? "s" : "up"}"><span>${main.net <= cur.net ? "Savings" : "Difference"}</span><span class="num">${main.net <= cur.net ? "" : "+"}${fmt(Math.abs(cur.net - main.net))}/mo · ${fmt(Math.abs(cur.net - main.net) * 12)}/yr</span></div>
+      </div>
+    </div>`);
+
+    // ideas: ads, adjacent accounts
+    const ideas = [];
+    const adsNeeds = Object.fromEntries(Object.keys(needs).map(s => [s, 1]));
+    if (Object.values(needs).some(l => l > 1)) {
+      const r = evaluate(adsNeeds, acc);
+      const save = main.net - r.net;
+      if (save >= 1) ideas.push({ save, title: "Switch to ad-supported tiers", body: `Same services with ads: ${r.picks.map(o => o.label).join(" + ")}.` });
+    }
+    for (const a of D.accounts) {
+      if (acc.has(a.id)) continue;
+      const withA = new Set(acc); withA.add(a.id);
+      const r = evaluate(needs, withA);
+      const fee = a.kind === "switch" ? 0 : (a.monthlyCost || 0);
+      const save = main.net - (r.net + fee);
+      const usesIt = r.picks.some(o => o.requires === a.id) || (a.kind === "card" && r.credits.length > main.credits.length);
+      if (!usesIt || save < (a.kind === "switch" ? 5 : 1)) continue;
+      const perkNames = r.picks.filter(o => o.requires === a.id).map(o => o.label);
+      let body;
+      if (a.kind === "switch") body = `If you have or move to ${a.name}: ${perkNames.join(", ")}. Doesn't count the plan's own price, so compare before switching.`;
+      else if (a.kind === "card") body = `${a.note || ""} Its credit covers part of your streaming, which beats the fee for your setup.`;
+      else body = `Costs ${fmt(fee)}/mo and includes ${perkNames.join(", ")}. ${a.note || ""} Savings already subtract the membership fee.`;
+      ideas.push({ save, title: (a.kind === "switch" ? "Already with " : "Get ") + a.name + (a.kind === "switch" ? "?" : ""), body, switchy: a.kind === "switch" });
+    }
+    ideas.sort((x, y) => (x.switchy - y.switchy) || (y.save - x.save));
+    out.push(`<section class="panel"><h2>More ways to save</h2><p class="hint">Changes to how you pay or what you're signed up for elsewhere.</p><div class="ideas">${
+      ideas.length ? ideas.slice(0, 6).map(i => `<div class="idea"><div class="idea-head"><b>${esc(i.title)}</b><span class="amt">${i.switchy ? "up to " : ""}−${fmt(i.save)}/mo</span></div><p>${esc(i.body)}</p></div>`).join("")
+                   : `<p class="empty">No extra memberships, carriers or cards beat your best setup right now.</p>`
+    }</div></section>`);
+
+    // promos
+    const today = new Date(D.meta.asOf > new Date().toISOString().slice(0, 10) ? D.meta.asOf : new Date().toISOString().slice(0, 10));
+    const promos = D.promos.filter(p => new Date(p.expires + "T23:59:59") >= today && Object.keys(p.covers).some(s => s in needs));
+    out.push(`<section class="panel"><h2>Limited-time deals</h2><p class="hint">Intro prices. They revert to the regular price, so set a reminder.</p><div class="ideas">${
+      promos.length ? promos.map(p => {
+        const days = Math.max(0, Math.ceil((new Date(p.expires + "T23:59:59") - new Date()) / 864e5));
+        return `<div class="idea"><div class="idea-head"><b>${esc(p.name)}</b><span class="amt">−${fmt((p.regular - p.price) * p.months)}</span></div>
+        <p>${p.months} months, then ${fmt(p.regular)}/mo. ${esc(p.who)}.</p>
+        <span class="deadline">Ends ${new Date(p.expires + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}${days <= 7 ? ` · ${days} day${days === 1 ? "" : "s"} left` : ""}</span></div>`;
+      }).join("") : `<p class="empty">No live promos for your services right now.</p>`
+    }</div></section>`);
+
+    $("results").innerHTML = out.join("");
+  }
+
+  function renderFooter() {
+    const d = new Date(D.meta.asOf + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    $("stamp").textContent = `US prices · checked ${d}`;
+    const srcs = Object.entries(D.meta.sources).filter(([, s]) => s.url).map(([, s]) => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a> (${s.date})`).join(" · ");
+    $("footer").innerHTML = `<div class="legend"><span><span class="conf confirmed"></span> confirmed by 2+ sources</span><span><span class="conf single"></span> one source</span><span><span class="conf estimate"></span> estimate, verify before relying on it</span></div>
+      <div>List prices before tax, US only, checked ${d}. Prices and perks change often; confirm on the provider's site before you switch. StreamSavvy isn't affiliated with any service listed.</div>
+      <div>Sources: ${srcs}</div>`;
+  }
+
+  // ---------- events ----------
+  function edited() { state.example = false; render(); }
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.matches("select[data-i]")) { const r = state.rows[+t.dataset.i]; r.key = t.value; r.paid = CAT[t.value].cost; delete state.wants[Object.keys(CAT[t.value].covers)[0]]; edited(); }
+    else if (t.matches("input[data-i]")) { state.rows[+t.dataset.i].paid = Math.max(0, +t.value || 0); edited(); }
+    else if (t.matches("select[data-wantlvl]")) { state.wants[t.dataset.wantlvl] = +t.value; edited(); }
+  });
+  document.addEventListener("input", e => {
+    if (e.target.matches("input[data-i]")) { state.rows[+e.target.dataset.i].paid = Math.max(0, +e.target.value || 0); state.example = false; $("paidTotal").textContent = fmt(sum(state.rows, r => +r.paid || 0)) + "/mo"; }
+  });
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.rm !== undefined) { state.rows.splice(+t.dataset.rm, 1); edited(); }
+    else if (t.dataset.acct) { const i = state.accounts.indexOf(t.dataset.acct); i >= 0 ? state.accounts.splice(i, 1) : state.accounts.push(t.dataset.acct); edited(); }
+    else if (t.dataset.want && !t.disabled) { const s = t.dataset.want; s in state.wants ? delete state.wants[s] : state.wants[s] = SVC[s].plans[0].level; edited(); }
+    else if (t.id === "addRow") { const used = haveNeeds(); const s = D.services.find(s => !(s.id in used)) || D.services[0]; state.rows.push({ key: s.plans[0].id, paid: s.plans[0].price }); delete state.wants[s.id]; edited(); }
+    else if (t.id === "clearBtn") { state = { example: false, rows: [], accounts: [], wants: {} }; render(); }
+  });
+
+  fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+    D = data; buildCatalog(); state = load(); renderFooter(); render();
+  }).catch(err => {
+    $("results").innerHTML = `<div class="receipt"><p class="empty">Couldn't load the price list (${esc(err.message)}). Reload the page to try again.</p></div>`;
+  });
+})();
+</script>
+</body>
+</html>
