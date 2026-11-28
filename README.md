@@ -6,12 +6,12 @@
      See CLAUDE.md ("Site summary"). -->
 A US streaming deal finder that shows the cheapest mix of plans, bundles, perks and card credits for the services you already pay for or want to add.
 
+- Covers 37 services, from Netflix and Disney+ to niche picks like Dropout, Crunchyroll, Shudder, Criterion and BritBox, plus live TV.
 - Enter what you actually pay for each plan or bundle, including ones you get free or at a promo price.
-- Tick the memberships, phone carriers, internet providers and credit cards you have, like Amazon Prime, Walmart+, Verizon, T-Mobile, Xfinity or Amex.
+- Tick the memberships, carriers, internet providers, credit cards and discounts you have, like Amazon Prime, Verizon, T-Mobile, Xfinity, Amex or student pricing.
 - Add services you're thinking about and see what they would really cost you.
-- Get a keep, switch and cancel plan with your new monthly total and yearly savings.
-- See other ways to save, such as ad-supported tiers, annual billing and limited-time promos.
-- Every price is dated and cited to a source, with a dot showing how well it is confirmed.
+- Get a keep, switch and cancel plan with your new monthly total and yearly savings, plus limited-time promos and codes.
+- Prices and deals are refreshed every month.
 <!-- site-summary:end -->
 
 <!-- site-icon: favicon.svg -->
@@ -34,7 +34,7 @@ It's a static site: `index.html` + `data.json`, no build step. Deployed to GitHu
 
 ## Updating prices
 
-All pricing lives in `data.json` (US only).
+All pricing lives in `data.json` (US only). It's refreshed monthly by a scheduled task that follows [docs/UPDATING.md](docs/UPDATING.md). Check your edits with `node scripts/validate-data.mjs`.
 
 - `meta.asOf` — the date prices were last checked. Bump it when you update.
 - `meta.sources` — where prices came from. Each item references one by key in `src`.
@@ -42,6 +42,7 @@ All pricing lives in `data.json` (US only).
 - `level` — 1 = with ads / basic, 2 = ad-free / standard, 3 = premium. A plan or bundle covers a need when its level is at least the level needed.
 - `services[].plans` — standalone plans; `annual` adds a pay-yearly option.
 - `bundles` — official multi-service bundles.
+- `accounts`: memberships, carriers, ISPs, cards and discount programs (`kind`: membership, switch, card or eligibility).
 - `accounts` + `perks` — streaming included with a membership, carrier, ISP or card. A perk only counts when the user has its `requires` account; perks sharing an `exclusive` key are pick-one.
 - `cardCredits` — monthly statement credits applied to eligible services bought direct.
 - `promos` — limited-time deals; they hide automatically after `expires`.

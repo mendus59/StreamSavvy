@@ -47,6 +47,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-cont
 .brand { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.02em; margin: 0; }
 .brand span { color: var(--accent); }
 .tagline { color: var(--muted); margin: 2px 0 0; max-width: 60ch; }
+.stamp.stale { color: var(--warn); border-color: var(--warn); }
 .stamp { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px dashed var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -161,14 +162,14 @@ footer a { color: var(--accent); }
 
       <section class="panel" aria-labelledby="h-acct">
         <h2 id="h-acct">Memberships, carriers and cards you have</h2>
-        <p class="hint">Many of these quietly include streaming. Tap any you already have.</p>
+        <p class="hint">Many of these quietly include streaming or unlock a discount. Tap any you already have.</p>
         <div class="chipgroup" id="accounts"></div>
       </section>
 
       <section class="panel" aria-labelledby="h-want">
         <h2 id="h-want">Services you're thinking about</h2>
         <p class="hint">We'll find the cheapest way to add them on top of what you already have.</p>
-        <div class="chips" id="wants"></div>
+        <div class="chipgroup" id="wants"></div>
         <div class="want-tiers" id="wantTiers"></div>
       </section>
     </div>
@@ -348,10 +349,12 @@ footer a { color: var(--accent); }
 
   function renderWants() {
     const have = haveNeeds();
-    $("wants").innerHTML = D.services.map(s => {
+    const cats = {};
+    for (const s of D.services) (cats[s.category || "Other"] ||= []).push(s);
+    $("wants").innerHTML = Object.entries(cats).map(([c, list]) => `<div><div class="eyebrow">${esc(c)}</div><div class="chips">${list.map(s => {
       const h = s.id in have;
       return `<button type="button" class="chip${h ? " have" : ""}" data-want="${s.id}" aria-pressed="${s.id in state.wants}" ${h ? 'disabled title="You already have this"' : ""}>${esc(s.name)}</button>`;
-    }).join("");
+    }).join("")}</div></div>`).join("");
     $("wantTiers").innerHTML = Object.entries(state.wants).filter(([s]) => SVC[s] && SVC[s].plans.length > 1).map(([s, l]) => {
       const opts = SVC[s].plans.map(p => `<option value="${p.level}"${p.level === l ? " selected" : ""}>${esc(p.name)} or better</option>`).join("");
       return `<label class="want-tier"><span>${esc(SVC[s].name)}</span><select id="want-${s}" data-wantlvl="${s}">${opts}</select></label>`;
@@ -459,10 +462,12 @@ footer a { color: var(--accent); }
       if (!usesIt || save < (a.kind === "switch" ? 5 : 1)) continue;
       const perkNames = r.picks.filter(o => o.requires === a.id).map(o => o.label);
       let body;
-      if (a.kind === "switch") body = `If you have or move to ${a.name}: ${perkNames.join(", ")}. Doesn't count the plan's own price, so compare before switching.`;
+      if (a.kind === "eligibility") body = `If you qualify: ${perkNames.join(", ")}. You'll need to verify eligibility with the service.`;
+      else if (a.kind === "switch") body = `If you have or move to ${a.name}: ${perkNames.join(", ")}. Doesn't count the plan's own price, so compare before switching.`;
       else if (a.kind === "card") body = `${a.note || ""} Its credit covers part of your streaming, which beats the fee for your setup.`;
       else body = `Costs ${fmt(fee)}/mo and includes ${perkNames.join(", ")}. ${a.note || ""} Savings already subtract the membership fee.`;
-      ideas.push({ save, title: (a.kind === "switch" ? "Already with " : "Get ") + a.name + (a.kind === "switch" ? "?" : ""), body, switchy: a.kind === "switch" });
+      const title = a.kind === "eligibility" ? `${a.name}? Use your discount` : (a.kind === "switch" ? "Already with " : "Get ") + a.name + (a.kind === "switch" ? "?" : "");
+      ideas.push({ save, title, body, switchy: a.kind === "switch" });
     }
     ideas.sort((x, y) => (x.switchy - y.switchy) || (y.save - x.save));
     out.push(`<section class="panel"><h2>More ways to save</h2><p class="hint">Changes to how you pay or what you're signed up for elsewhere.</p><div class="ideas">${
@@ -477,7 +482,7 @@ footer a { color: var(--accent); }
       promos.length ? promos.map(p => {
         const days = Math.max(0, Math.ceil((new Date(p.expires + "T23:59:59") - new Date()) / 864e5));
         return `<div class="idea"><div class="idea-head"><b>${esc(p.name)}</b><span class="amt">−${fmt((p.regular - p.price) * p.months)}</span></div>
-        <p>${p.months} months, then ${fmt(p.regular)}/mo. ${esc(p.who)}.</p>
+        <p>${p.months} month${p.months === 1 ? "" : "s"}, then ${fmt(p.regular)}/mo. ${esc(p.who)}.${p.code ? ` Code <span class="num">${esc(p.code)}</span>.` : ""}${p.note ? ` ${esc(p.note)}` : ""}</p>
         <span class="deadline">Ends ${new Date(p.expires + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}${days <= 7 ? ` · ${days} day${days === 1 ? "" : "s"} left` : ""}</span></div>`;
       }).join("") : `<p class="empty">No live promos for your services right now.</p>`
     }</div></section>`);
@@ -488,6 +493,8 @@ footer a { color: var(--accent); }
   function renderFooter() {
     const d = new Date(D.meta.asOf + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
     $("stamp").textContent = `US prices · checked ${d}`;
+    const ageDays = (Date.now() - new Date(D.meta.asOf + "T12:00:00")) / 864e5;
+    if (ageDays > 45) { $("stamp").textContent += " · may be out of date"; $("stamp").classList.add("stale"); }
     const srcs = Object.entries(D.meta.sources).filter(([, s]) => s.url).map(([, s]) => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a> (${s.date})`).join(" · ");
     $("footer").innerHTML = `<div class="legend"><span><span class="conf confirmed"></span> confirmed by 2+ sources</span><span><span class="conf single"></span> one source</span><span><span class="conf estimate"></span> estimate, verify before relying on it</span></div>
       <div>List prices before tax, US only, checked ${d}. Prices and perks change often; confirm on the provider's site before you switch. StreamSavvy isn't affiliated with any service listed.</div>

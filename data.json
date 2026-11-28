@@ -1,132 +1,1915 @@
 {
-  "meta": {
-    "region": "US",
-    "currency": "USD",
-    "asOf": "2026-11-28",
-    "notes": "List prices before tax. level: 1 = with ads / basic tier, 2 = ad-free / standard, 3 = premium (4K etc.). A plan covers a need when its level is at or above the level needed. confidence: confirmed = 2+ sources agree, single = one source, estimate = not yet verified against a source.",
-    "sources": {
-      "SW": { "name": "Stream-Wiser price tracker", "url": "https://stream-wiser.com/prices", "date": "2026-10" },
-      "ST": { "name": "SmartTVs.org streaming prices", "url": "https://smarttvs.org/streaming-service-prices-2026/", "date": "2026-10-07" },
-      "TG": { "name": "Tom's Guide: what streaming costs in 2026", "url": "https://www.tomsguide.com/entertainment/streaming/what-streaming-costs-in-2026-the-price-of-netflix-disney-plus-max-and-more", "date": "2026-08-20" },
-      "HSI": { "name": "HighSpeedInternet.com internet perks", "url": "https://www.highspeedinternet.com/resources/best-internet-perks", "date": "2026-09-22" },
-      "CS": { "name": "CompareSubscriptions card credits inventory", "url": "https://comparesubscriptions.com/points/cards-that-pay-for-your-subscriptions-credits-inventory-2026", "date": "2026-07-06" },
-      "TGBF": { "name": "Tom's Guide Black Friday streaming deals", "url": "https://www.tomsguide.com/live/news/best-streaming-black-friday-deals-nov-27-2026", "date": "2026-11-28" },
-      "APP": { "name": "AmericanPhonePlans streaming plans", "url": "https://americanphoneplans.com/plans/streaming", "date": "2026-09-01" },
-      "EST": { "name": "StreamSavvy estimate (needs verification)", "url": "", "date": "2026-11-28" }
+ "meta": {
+  "region": "US",
+  "currency": "USD",
+  "asOf": "2026-11-28",
+  "notes": "List prices before tax. level: 1 = with ads / basic tier, 2 = ad-free / standard, 3 = premium (4K etc.). A plan covers a need when its level is at or above the level needed. confidence: confirmed = 2+ sources agree, single = one source, estimate = not yet verified against a source. kind on accounts: membership (has a fee), switch (carrier/ISP, plan price not counted), card (annual fee), eligibility (student etc., no fee).",
+  "sources": {
+   "SW": {
+    "name": "Stream-Wiser price tracker",
+    "url": "https://stream-wiser.com/prices",
+    "date": "2026-10"
+   },
+   "ST": {
+    "name": "SmartTVs.org streaming prices",
+    "url": "https://smarttvs.org/streaming-service-prices-2026/",
+    "date": "2026-10-07"
+   },
+   "TG": {
+    "name": "Tom's Guide: what streaming costs in 2026",
+    "url": "https://www.tomsguide.com/entertainment/streaming/what-streaming-costs-in-2026-the-price-of-netflix-disney-plus-max-and-more",
+    "date": "2026-08-20"
+   },
+   "HSI": {
+    "name": "HighSpeedInternet.com internet perks",
+    "url": "https://www.highspeedinternet.com/resources/best-internet-perks",
+    "date": "2026-09-22"
+   },
+   "CS": {
+    "name": "CompareSubscriptions card credits inventory",
+    "url": "https://comparesubscriptions.com/points/cards-that-pay-for-your-subscriptions-credits-inventory-2026",
+    "date": "2026-07-06"
+   },
+   "TGBF": {
+    "name": "Tom's Guide Black Friday streaming deals",
+    "url": "https://www.tomsguide.com/live/news/best-streaming-black-friday-deals-nov-27-2026",
+    "date": "2026-11-28"
+   },
+   "APP": {
+    "name": "AmericanPhonePlans streaming plans",
+    "url": "https://americanphoneplans.com/plans/streaming",
+    "date": "2026-09-01"
+   },
+   "EST": {
+    "name": "StreamSavvy estimate (needs verification)",
+    "url": "",
+    "date": "2026-11-28"
+   },
+   "BS": {
+    "name": "BudgetSeniors list of streaming services",
+    "url": "https://www.budgetseniors.com/streaming/list-of-all-streaming-services-and-prices/",
+    "date": "2026-09-21"
+   },
+   "AGM": {
+    "name": "A Good Movie to Watch niche streaming guide",
+    "url": "https://agoodmovietowatch.com/cord-cutting/best-niche-streaming-services/",
+    "date": "2026"
+   },
+   "AGMLIVE": {
+    "name": "A Good Movie to Watch cheapest live TV",
+    "url": "https://agoodmovietowatch.com/cord-cutting/cheapest-live-tv-services/",
+    "date": "2026"
+   },
+   "CSLIVE": {
+    "name": "CompareSubscriptions live TV comparison",
+    "url": "https://comparesubscriptions.com/live-tv/best-live-tv-streaming-services",
+    "date": "2026-11-10"
+   },
+   "CCW": {
+    "name": "Cord Cutter Weekly big list of streaming deals",
+    "url": "https://cordcutterweekly.com/the-big-list-of-streaming-deals/",
+    "date": "2026-11-24"
+   },
+   "CTV": {
+    "name": "CableTV.com student discounts",
+    "url": "https://www.cabletv.com/streaming/student-discounts",
+    "date": "2026-08-14"
+   },
+   "VAR": {
+    "name": "Variety via AOL: Dropout Superfan tier",
+    "url": "https://www.aol.com/articles/dropout-ceo-launching-higher-priced-191212388.html",
+    "date": "2026"
+   }
+  }
+ },
+ "services": [
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "plans": [
+    {
+     "id": "netflix-ads",
+     "name": "Standard with ads",
+     "level": 1,
+     "price": 8.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "netflix-std",
+     "name": "Standard",
+     "level": 2,
+     "price": 19.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "netflix-prem",
+     "name": "Premium",
+     "level": 3,
+     "price": 26.99,
+     "src": "SW",
+     "confidence": "confirmed"
     }
+   ],
+   "category": "Big streamers"
   },
-
-  "services": [
-    { "id": "netflix", "name": "Netflix", "plans": [
-      { "id": "netflix-ads", "name": "Standard with ads", "level": 1, "price": 8.99, "src": "SW", "confidence": "confirmed" },
-      { "id": "netflix-std", "name": "Standard", "level": 2, "price": 19.99, "src": "SW", "confidence": "confirmed" },
-      { "id": "netflix-prem", "name": "Premium", "level": 3, "price": 26.99, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "disney", "name": "Disney+", "credits": ["amexPlat", "amexBcp"], "plans": [
-      { "id": "disney-ads", "name": "Basic with ads", "level": 1, "price": 12.49, "src": "SW", "confidence": "confirmed" },
-      { "id": "disney-prem", "name": "Premium", "level": 2, "price": 21.49, "annual": 214.99, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "hulu", "name": "Hulu", "credits": ["amexPlat", "amexBcp"], "plans": [
-      { "id": "hulu-ads", "name": "With ads", "level": 1, "price": 12.49, "src": "SW", "confidence": "confirmed" },
-      { "id": "hulu-noads", "name": "No ads", "level": 2, "price": 21.49, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "hbomax", "name": "HBO Max", "plans": [
-      { "id": "hbomax-basic", "name": "Basic with ads", "level": 1, "price": 10.99, "src": "SW", "confidence": "confirmed" },
-      { "id": "hbomax-std", "name": "Standard", "level": 2, "price": 18.49, "src": "SW", "confidence": "confirmed" },
-      { "id": "hbomax-prem", "name": "Premium", "level": 3, "price": 22.99, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "peacock", "name": "Peacock", "credits": ["amexPlat"], "plans": [
-      { "id": "peacock-prem", "name": "Premium (with ads)", "level": 1, "price": 12.99, "src": "SW", "confidence": "confirmed" },
-      { "id": "peacock-plus", "name": "Premium Plus", "level": 2, "price": 19.99, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "paramount", "name": "Paramount+", "credits": ["amexPlat"], "plans": [
-      { "id": "paramount-ess", "name": "Essential (with ads)", "level": 1, "price": 8.99, "annual": 89.99, "src": "TG", "confidence": "confirmed" },
-      { "id": "paramount-prem", "name": "Premium", "level": 2, "price": 13.99, "annual": 139.99, "src": "TG", "confidence": "confirmed" }
-    ]},
-    { "id": "appletv", "name": "Apple TV", "plans": [
-      { "id": "appletv", "name": "Apple TV", "level": 2, "price": 14.99, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "prime", "name": "Prime Video", "plans": [
-      { "id": "prime-ads", "name": "Standalone (with ads)", "level": 1, "price": 8.99, "src": "SW", "confidence": "confirmed" },
-      { "id": "prime-noads", "name": "Standalone + ad-free add-on", "level": 2, "price": 13.98, "src": "SW", "confidence": "confirmed" }
-    ]},
-    { "id": "espn", "name": "ESPN", "credits": ["amexPlat", "amexBcp"], "plans": [
-      { "id": "espn-select", "name": "Select", "level": 1, "price": 13.99, "src": "SW", "confidence": "single" },
-      { "id": "espn-unl", "name": "Unlimited", "level": 2, "price": 31.99, "annual": 319.99, "src": "SW", "confidence": "single" }
-    ]},
-    { "id": "youtubetv", "name": "YouTube TV", "credits": ["amexPlat"], "plans": [
-      { "id": "youtubetv-base", "name": "Base plan", "level": 1, "price": 82.99, "src": "ST", "confidence": "single" }
-    ]},
-    { "id": "ytpremium", "name": "YouTube Premium", "credits": ["amexPlat"], "plans": [
-      { "id": "ytpremium-ind", "name": "Individual", "level": 1, "price": 13.99, "src": "EST", "confidence": "estimate" }
-    ]},
-    { "id": "starz", "name": "Starz", "plans": [
-      { "id": "starz", "name": "Starz", "level": 1, "price": 10.99, "src": "EST", "confidence": "estimate" }
-    ]},
-    { "id": "discovery", "name": "Discovery+", "plans": [
-      { "id": "discovery-ads", "name": "Ad-Lite", "level": 1, "price": 5.99, "src": "EST", "confidence": "estimate" }
-    ]}
-  ],
-
-  "bundles": [
-    { "id": "duo-ads", "name": "Disney+ / Hulu bundle (with ads)", "price": 12.99, "covers": { "disney": 1, "hulu": 1 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "confirmed" },
-    { "id": "duo-noads", "name": "Disney+ / Hulu bundle (no ads)", "price": 21.99, "covers": { "disney": 2, "hulu": 2 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "single" },
-    { "id": "trio-max-ads", "name": "Disney+ / Hulu / HBO Max (with ads)", "price": 21.99, "covers": { "disney": 1, "hulu": 1, "hbomax": 1 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "single" },
-    { "id": "trio-max-noads", "name": "Disney+ / Hulu / HBO Max (no ads)", "price": 34.99, "covers": { "disney": 2, "hulu": 2, "hbomax": 2 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "single" },
-    { "id": "trio-espn-select", "name": "Disney+ / Hulu / ESPN Select (with ads)", "price": 21.99, "covers": { "disney": 1, "hulu": 1, "espn": 1 }, "credits": ["amexPlat", "amexBcp"], "src": "ST", "confidence": "single", "note": "Sources disagree ($20 vs $21.99). Using the higher price." },
-    { "id": "trio-espn-unl-ads", "name": "Disney+ / Hulu / ESPN Unlimited (with ads)", "price": 35.99, "covers": { "disney": 1, "hulu": 1, "espn": 2 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "single" },
-    { "id": "trio-espn-unl-noads", "name": "Disney+ / Hulu / ESPN Unlimited (no ads)", "price": 44.99, "covers": { "disney": 2, "hulu": 2, "espn": 2 }, "credits": ["amexPlat", "amexBcp"], "src": "SW", "confidence": "single" },
-    { "id": "apple-peacock-ads", "name": "Apple TV + Peacock Premium (with ads)", "price": 17.99, "covers": { "appletv": 1, "peacock": 1 }, "src": "SW", "confidence": "single" },
-    { "id": "apple-peacock-plus", "name": "Apple TV + Peacock Premium Plus", "price": 22.99, "covers": { "appletv": 2, "peacock": 2 }, "src": "SW", "confidence": "single" },
-    { "id": "hulu-live", "name": "Hulu + Live TV (with ads)", "price": 99.99, "covers": { "hulu": 1, "disney": 1, "espn": 2 }, "src": "ST", "confidence": "single", "note": "Includes ~95 live channels." },
-    { "id": "apple-one", "name": "Apple One Individual", "price": 19.95, "covers": { "appletv": 2 }, "src": "HSI", "confidence": "single", "note": "Also includes Apple Music, Arcade and 50 GB iCloud+." }
-  ],
-
-  "accounts": [
-    { "id": "amazonPrime", "name": "Amazon Prime", "group": "Memberships", "kind": "membership", "monthlyCost": 14.99, "src": "SW" },
-    { "id": "walmartPlus", "name": "Walmart+", "group": "Memberships", "kind": "membership", "monthlyCost": 12.95, "src": "EST", "note": "Also free delivery and fuel discounts." },
-    { "id": "instacartPlus", "name": "Instacart+", "group": "Memberships", "kind": "membership", "monthlyCost": 9.99, "src": "EST", "note": "Also free grocery delivery over the minimum." },
-    { "id": "verizonWireless", "name": "Verizon myPlan (phone)", "group": "Phone & internet", "kind": "switch" },
-    { "id": "verizonHome", "name": "Verizon Fios / 5G Home", "group": "Phone & internet", "kind": "switch" },
-    { "id": "tmoMore", "name": "T-Mobile Experience More", "group": "Phone & internet", "kind": "switch" },
-    { "id": "tmoBeyond", "name": "T-Mobile Experience Beyond", "group": "Phone & internet", "kind": "switch" },
-    { "id": "tmoHome", "name": "T-Mobile Home Internet All-In", "group": "Phone & internet", "kind": "switch" },
-    { "id": "xfinity", "name": "Xfinity Internet", "group": "Phone & internet", "kind": "switch" },
-    { "id": "spectrumTv", "name": "Spectrum TV Select", "group": "Phone & internet", "kind": "switch" },
-    { "id": "cox", "name": "Cox Internet", "group": "Phone & internet", "kind": "switch" },
-    { "id": "amexPlat", "name": "Amex Platinum", "group": "Credit cards", "kind": "card", "monthlyCost": 74.58, "src": "CS", "note": "$895 annual fee." },
-    { "id": "amexBcp", "name": "Amex Blue Cash Preferred", "group": "Credit cards", "kind": "card", "monthlyCost": 7.92, "src": "CS", "note": "$95 annual fee after year one. 6% back on US streaming." }
-  ],
-
-  "perks": [
-    { "id": "prime-incl", "name": "Prime Video (included with Prime)", "requires": "amazonPrime", "price": 0, "covers": { "prime": 1 }, "src": "SW", "confidence": "confirmed" },
-    { "id": "prime-adfree", "name": "Prime Video ad-free add-on", "requires": "amazonPrime", "price": 4.99, "covers": { "prime": 2 }, "src": "SW", "confidence": "confirmed" },
-    { "id": "walmart-paramount", "name": "Paramount+ Essential (Walmart+ pick)", "requires": "walmartPlus", "exclusive": "walmartPick", "price": 0, "covers": { "paramount": 1 }, "src": "EST", "confidence": "estimate", "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium." },
-    { "id": "walmart-peacock", "name": "Peacock Premium (Walmart+ pick)", "requires": "walmartPlus", "exclusive": "walmartPick", "price": 0, "covers": { "peacock": 1 }, "src": "EST", "confidence": "estimate", "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium." },
-    { "id": "instacart-peacock", "name": "Peacock Premium (Instacart+ perk)", "requires": "instacartPlus", "price": 0, "covers": { "peacock": 1 }, "src": "EST", "confidence": "estimate" },
-    { "id": "vz-disney", "name": "Disney+ / Hulu / ESPN Select perk (Verizon)", "requires": "verizonWireless", "price": 10, "covers": { "disney": 1, "hulu": 1, "espn": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "vz-netflix-max", "name": "Netflix & HBO Max perk (Verizon, with ads)", "requires": "verizonWireless", "price": 10, "covers": { "netflix": 1, "hbomax": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "vz-ytpremium", "name": "YouTube Premium perk (Verizon)", "requires": "verizonWireless", "price": 10, "covers": { "ytpremium": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "vzh-disney", "name": "Disney+ / Hulu / ESPN Select perk (Verizon Home)", "requires": "verizonHome", "price": 10, "covers": { "disney": 1, "hulu": 1, "espn": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "vzh-netflix-max", "name": "Netflix & HBO Max perk (Verizon Home, with ads)", "requires": "verizonHome", "price": 10, "covers": { "netflix": 1, "hbomax": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "tmo-more", "name": "Netflix with ads + Apple TV (T-Mobile)", "requires": "tmoMore", "price": 0, "covers": { "netflix": 1, "appletv": 2 }, "src": "APP", "confidence": "estimate" },
-    { "id": "tmo-beyond", "name": "Netflix with ads, Apple TV, Hulu with ads (T-Mobile)", "requires": "tmoBeyond", "price": 0, "covers": { "netflix": 1, "appletv": 2, "hulu": 1 }, "src": "APP", "confidence": "estimate" },
-    { "id": "tmo-home", "name": "Hulu with ads + Paramount+ Essential (T-Mobile Home)", "requires": "tmoHome", "price": 0, "covers": { "hulu": 1, "paramount": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "xfinity-ss", "name": "Xfinity StreamSaver (Netflix, HBO Max, Peacock, with ads)", "requires": "xfinity", "price": 30, "covers": { "netflix": 1, "hbomax": 1, "peacock": 1 }, "src": "HSI", "confidence": "single", "note": "Source lists $15 to $35. Using $30." },
-    { "id": "spectrum-apps", "name": "Streaming apps included with Spectrum TV Select", "requires": "spectrumTv", "price": 0, "covers": { "disney": 1, "hulu": 1, "hbomax": 1, "peacock": 1, "paramount": 1, "espn": 2, "discovery": 1 }, "src": "HSI", "confidence": "single", "note": "Disney+, Hulu and ESPN need a new account." },
-    { "id": "cox-max", "name": "HBO Max Basic via Cox", "requires": "cox", "price": 7, "covers": { "hbomax": 1 }, "src": "HSI", "confidence": "single" },
-    { "id": "cox-max-std", "name": "HBO Max Standard via Cox", "requires": "cox", "price": 12, "covers": { "hbomax": 2 }, "src": "HSI", "confidence": "single" }
-  ],
-
-  "cardCredits": [
-    { "card": "amexPlat", "monthly": 25, "label": "Amex Platinum digital entertainment credit", "note": "Enroll first; buy direct from the service.", "src": "CS" },
-    { "card": "amexBcp", "monthly": 10, "label": "Amex Blue Cash Preferred Disney streaming credit", "note": "Enroll first; Disney+, Hulu or ESPN bought direct.", "src": "CS" }
-  ],
-
-  "promos": [
-    { "id": "bf-duo", "name": "Disney+ / Hulu (with ads) for $4.99/mo", "covers": { "disney": 1, "hulu": 1 }, "price": 4.99, "regular": 12.99, "months": 12, "expires": "2026-11-30", "who": "New and returning subscribers", "src": "TGBF" },
-    { "id": "bf-max", "name": "HBO Max Basic via Prime Video Channels for $5.49/mo", "covers": { "hbomax": 1 }, "price": 5.49, "regular": 10.99, "months": 12, "expires": "2026-11-30", "who": "Amazon Prime members", "src": "TGBF" },
-    { "id": "bf-apple", "name": "Apple TV for $6.99/mo", "covers": { "appletv": 2 }, "price": 6.99, "regular": 14.99, "months": 6, "expires": "2026-11-30", "who": "New and returning subscribers", "src": "TGBF" },
-    { "id": "bf-paramount", "name": "Paramount+ Premium for $2.99/mo", "covers": { "paramount": 2 }, "price": 2.99, "regular": 13.99, "months": 2, "expires": "2026-11-30", "who": "New subscribers", "src": "TGBF" }
-  ]
+  {
+   "id": "disney",
+   "name": "Disney+",
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "plans": [
+    {
+     "id": "disney-ads",
+     "name": "Basic with ads",
+     "level": 1,
+     "price": 12.49,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "disney-prem",
+     "name": "Premium",
+     "level": 2,
+     "price": 21.49,
+     "annual": 214.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "hulu",
+   "name": "Hulu",
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "plans": [
+    {
+     "id": "hulu-ads",
+     "name": "With ads",
+     "level": 1,
+     "price": 12.49,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "hulu-noads",
+     "name": "No ads",
+     "level": 2,
+     "price": 21.49,
+     "src": "SW",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "hbomax",
+   "name": "HBO Max",
+   "plans": [
+    {
+     "id": "hbomax-basic",
+     "name": "Basic with ads",
+     "level": 1,
+     "price": 10.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "hbomax-std",
+     "name": "Standard",
+     "level": 2,
+     "price": 18.49,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "hbomax-prem",
+     "name": "Premium",
+     "level": 3,
+     "price": 22.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "credits": [
+    "amexPlat"
+   ],
+   "plans": [
+    {
+     "id": "peacock-prem",
+     "name": "Premium (with ads)",
+     "level": 1,
+     "price": 12.99,
+     "src": "SW",
+     "confidence": "confirmed",
+     "annual": 129.99
+    },
+    {
+     "id": "peacock-plus",
+     "name": "Premium Plus",
+     "level": 2,
+     "price": 19.99,
+     "src": "SW",
+     "confidence": "confirmed",
+     "annual": 199.99
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "paramount",
+   "name": "Paramount+",
+   "credits": [
+    "amexPlat"
+   ],
+   "plans": [
+    {
+     "id": "paramount-ess",
+     "name": "Essential (with ads)",
+     "level": 1,
+     "price": 8.99,
+     "annual": 89.99,
+     "src": "TG",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "paramount-prem",
+     "name": "Premium",
+     "level": 2,
+     "price": 13.99,
+     "annual": 139.99,
+     "src": "TG",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "appletv",
+   "name": "Apple TV",
+   "plans": [
+    {
+     "id": "appletv",
+     "name": "Apple TV",
+     "level": 2,
+     "price": 14.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "prime",
+   "name": "Prime Video",
+   "plans": [
+    {
+     "id": "prime-ads",
+     "name": "Standalone (with ads)",
+     "level": 1,
+     "price": 8.99,
+     "src": "SW",
+     "confidence": "confirmed"
+    },
+    {
+     "id": "prime-noads",
+     "name": "Standalone + ad-free add-on",
+     "level": 2,
+     "price": 13.98,
+     "src": "SW",
+     "confidence": "confirmed"
+    }
+   ],
+   "category": "Big streamers"
+  },
+  {
+   "id": "espn",
+   "name": "ESPN",
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "plans": [
+    {
+     "id": "espn-select",
+     "name": "Select",
+     "level": 1,
+     "price": 13.99,
+     "src": "SW",
+     "confidence": "single"
+    },
+    {
+     "id": "espn-unl",
+     "name": "Unlimited",
+     "level": 2,
+     "price": 31.99,
+     "annual": 319.99,
+     "src": "SW",
+     "confidence": "single"
+    }
+   ],
+   "category": "Sports"
+  },
+  {
+   "id": "youtubetv",
+   "name": "YouTube TV",
+   "credits": [
+    "amexPlat"
+   ],
+   "plans": [
+    {
+     "id": "youtubetv-base",
+     "name": "Base plan",
+     "level": 1,
+     "price": 82.99,
+     "src": "ST",
+     "confidence": "single"
+    }
+   ],
+   "category": "Live TV"
+  },
+  {
+   "id": "ytpremium",
+   "name": "YouTube Premium",
+   "credits": [
+    "amexPlat"
+   ],
+   "plans": [
+    {
+     "id": "ytpremium-ind",
+     "name": "Individual",
+     "level": 1,
+     "price": 13.99,
+     "src": "EST",
+     "confidence": "estimate"
+    },
+    {
+     "id": "ytpremium-fam",
+     "name": "Family",
+     "level": 2,
+     "price": 22.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ],
+   "category": "Video & creators"
+  },
+  {
+   "id": "starz",
+   "name": "Starz",
+   "plans": [
+    {
+     "id": "starz",
+     "name": "Starz",
+     "level": 1,
+     "price": 9.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ],
+   "category": "Movies & premium"
+  },
+  {
+   "id": "discovery",
+   "name": "Discovery+",
+   "plans": [
+    {
+     "id": "discovery-ads",
+     "name": "With ads",
+     "level": 1,
+     "price": 8.99,
+     "src": "BS",
+     "confidence": "single"
+    },
+    {
+     "id": "discovery-noads",
+     "name": "Ad-free",
+     "level": 2,
+     "price": 12.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ],
+   "category": "Docs & learning"
+  },
+  {
+   "id": "dropout",
+   "name": "Dropout",
+   "category": "Video & creators",
+   "plans": [
+    {
+     "id": "dropout",
+     "name": "Dropout",
+     "level": 1,
+     "price": 6.99,
+     "src": "VAR",
+     "confidence": "single",
+     "annual": 69.99
+    }
+   ]
+  },
+  {
+   "id": "nebula",
+   "name": "Nebula",
+   "category": "Video & creators",
+   "plans": [
+    {
+     "id": "nebula",
+     "name": "Nebula",
+     "level": 1,
+     "price": 6.0,
+     "src": "EST",
+     "confidence": "estimate",
+     "annual": 60.0
+    }
+   ]
+  },
+  {
+   "id": "crunchyroll",
+   "name": "Crunchyroll",
+   "category": "Anime",
+   "plans": [
+    {
+     "id": "crunchyroll-fan",
+     "name": "Fan",
+     "level": 1,
+     "price": 7.99,
+     "src": "AGM",
+     "confidence": "single"
+    },
+    {
+     "id": "crunchyroll-mega",
+     "name": "Mega Fan",
+     "level": 2,
+     "price": 11.99,
+     "src": "EST",
+     "confidence": "estimate"
+    },
+    {
+     "id": "crunchyroll-ult",
+     "name": "Ultimate Fan",
+     "level": 3,
+     "price": 15.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "hidive",
+   "name": "HIDIVE",
+   "category": "Anime",
+   "plans": [
+    {
+     "id": "hidive",
+     "name": "HIDIVE",
+     "level": 1,
+     "price": 5.99,
+     "src": "AGM",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "shudder",
+   "name": "Shudder",
+   "category": "Horror",
+   "plans": [
+    {
+     "id": "shudder",
+     "name": "Shudder",
+     "level": 1,
+     "price": 6.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "amcplus",
+   "name": "AMC+",
+   "category": "Movies & premium",
+   "plans": [
+    {
+     "id": "amcplus",
+     "name": "AMC+",
+     "level": 1,
+     "price": 8.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "mgmplus",
+   "name": "MGM+",
+   "category": "Movies & premium",
+   "plans": [
+    {
+     "id": "mgmplus",
+     "name": "MGM+",
+     "level": 1,
+     "price": 7.99,
+     "src": "CTV",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "criterion",
+   "name": "Criterion Channel",
+   "category": "Movies & premium",
+   "plans": [
+    {
+     "id": "criterion",
+     "name": "Criterion Channel",
+     "level": 1,
+     "price": 10.99,
+     "src": "AGM",
+     "confidence": "confirmed",
+     "annual": 99.99
+    }
+   ]
+  },
+  {
+   "id": "mubi",
+   "name": "MUBI",
+   "category": "Movies & premium",
+   "plans": [
+    {
+     "id": "mubi",
+     "name": "MUBI",
+     "level": 1,
+     "price": 14.99,
+     "src": "AGM",
+     "confidence": "single",
+     "annual": 119.88
+    }
+   ]
+  },
+  {
+   "id": "britbox",
+   "name": "BritBox",
+   "category": "British & mystery",
+   "plans": [
+    {
+     "id": "britbox",
+     "name": "BritBox",
+     "level": 1,
+     "price": 8.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "acorn",
+   "name": "Acorn TV",
+   "category": "British & mystery",
+   "plans": [
+    {
+     "id": "acorn",
+     "name": "Acorn TV",
+     "level": 1,
+     "price": 8.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "mhz",
+   "name": "MHz Choice",
+   "category": "British & mystery",
+   "plans": [
+    {
+     "id": "mhz",
+     "name": "MHz Choice",
+     "level": 1,
+     "price": 7.99,
+     "src": "AGM",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "hallmark",
+   "name": "Hallmark+",
+   "category": "Family & lifestyle",
+   "plans": [
+    {
+     "id": "hallmark",
+     "name": "Hallmark+",
+     "level": 1,
+     "price": 7.99,
+     "src": "BS",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "betplus",
+   "name": "BET+",
+   "category": "Family & lifestyle",
+   "plans": [
+    {
+     "id": "betplus",
+     "name": "BET+",
+     "level": 1,
+     "price": 10.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "curiosity",
+   "name": "CuriosityStream",
+   "category": "Docs & learning",
+   "plans": [
+    {
+     "id": "curiosity",
+     "name": "CuriosityStream",
+     "level": 1,
+     "price": 4.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "magellan",
+   "name": "MagellanTV",
+   "category": "Docs & learning",
+   "plans": [
+    {
+     "id": "magellan",
+     "name": "MagellanTV",
+     "level": 1,
+     "price": 5.99,
+     "src": "AGM",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "vix",
+   "name": "ViX Premium",
+   "category": "Spanish-language",
+   "plans": [
+    {
+     "id": "vix",
+     "name": "ViX Premium",
+     "level": 1,
+     "price": 8.99,
+     "src": "EST",
+     "confidence": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "foxone",
+   "name": "Fox One",
+   "category": "Sports",
+   "plans": [
+    {
+     "id": "foxone",
+     "name": "Fox One",
+     "level": 1,
+     "price": 19.99,
+     "src": "HSI",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "slingorange",
+   "name": "Sling Orange",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "slingorange",
+     "name": "Sling Orange",
+     "level": 1,
+     "price": 45.99,
+     "src": "CSLIVE",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "slingblue",
+   "name": "Sling Blue",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "slingblue",
+     "name": "Sling Blue",
+     "level": 1,
+     "price": 50.99,
+     "src": "CSLIVE",
+     "confidence": "single",
+     "note": "BudgetSeniors lists $45.99"
+    }
+   ]
+  },
+  {
+   "id": "fubo",
+   "name": "Fubo",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "fubo-pro",
+     "name": "Pro",
+     "level": 1,
+     "price": 84.99,
+     "src": "CSLIVE",
+     "confidence": "single",
+     "note": "Sources range $73.99 to $88.99"
+    }
+   ]
+  },
+  {
+   "id": "directv",
+   "name": "DirecTV Stream",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "directv-choice",
+     "name": "Choice",
+     "level": 1,
+     "price": 64.99,
+     "src": "CSLIVE",
+     "confidence": "single"
+    }
+   ]
+  },
+  {
+   "id": "philo",
+   "name": "Philo",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "philo",
+     "name": "Philo",
+     "level": 1,
+     "price": 25.0,
+     "src": "AGMLIVE",
+     "confidence": "single",
+     "note": "Another source says $33"
+    }
+   ]
+  },
+  {
+   "id": "frndly",
+   "name": "Frndly TV",
+   "category": "Live TV",
+   "plans": [
+    {
+     "id": "frndly",
+     "name": "Frndly TV",
+     "level": 1,
+     "price": 8.99,
+     "src": "AGMLIVE",
+     "confidence": "single"
+    }
+   ]
+  }
+ ],
+ "bundles": [
+  {
+   "id": "duo-ads",
+   "name": "Disney+ / Hulu bundle (with ads)",
+   "price": 12.99,
+   "covers": {
+    "disney": 1,
+    "hulu": 1
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "duo-noads",
+   "name": "Disney+ / Hulu bundle (no ads)",
+   "price": 21.99,
+   "covers": {
+    "disney": 2,
+    "hulu": 2
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "trio-max-ads",
+   "name": "Disney+ / Hulu / HBO Max (with ads)",
+   "price": 21.99,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "hbomax": 1
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "trio-max-noads",
+   "name": "Disney+ / Hulu / HBO Max (no ads)",
+   "price": 34.99,
+   "covers": {
+    "disney": 2,
+    "hulu": 2,
+    "hbomax": 2
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "trio-espn-select",
+   "name": "Disney+ / Hulu / ESPN Select (with ads)",
+   "price": 21.99,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "espn": 1
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "ST",
+   "confidence": "single",
+   "note": "Sources disagree ($20 vs $21.99). Using the higher price."
+  },
+  {
+   "id": "trio-espn-unl-ads",
+   "name": "Disney+ / Hulu / ESPN Unlimited (with ads)",
+   "price": 35.99,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "espn": 2
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "trio-espn-unl-noads",
+   "name": "Disney+ / Hulu / ESPN Unlimited (no ads)",
+   "price": 44.99,
+   "covers": {
+    "disney": 2,
+    "hulu": 2,
+    "espn": 2
+   },
+   "credits": [
+    "amexPlat",
+    "amexBcp",
+    "amexBce"
+   ],
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "apple-peacock-ads",
+   "name": "Apple TV + Peacock Premium (with ads)",
+   "price": 17.99,
+   "covers": {
+    "appletv": 1,
+    "peacock": 1
+   },
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "apple-peacock-plus",
+   "name": "Apple TV + Peacock Premium Plus",
+   "price": 22.99,
+   "covers": {
+    "appletv": 2,
+    "peacock": 2
+   },
+   "src": "SW",
+   "confidence": "single"
+  },
+  {
+   "id": "hulu-live",
+   "name": "Hulu + Live TV (with ads)",
+   "price": 99.99,
+   "covers": {
+    "hulu": 1,
+    "disney": 1,
+    "espn": 2
+   },
+   "src": "ST",
+   "confidence": "confirmed",
+   "note": "Includes ~95 live channels."
+  },
+  {
+   "id": "apple-one",
+   "name": "Apple One Individual",
+   "price": 19.95,
+   "covers": {
+    "appletv": 2
+   },
+   "src": "HSI",
+   "confidence": "single",
+   "note": "Also includes Apple Music, Arcade and 50 GB iCloud+."
+  },
+  {
+   "id": "hulu-live-noads",
+   "name": "Hulu + Live TV (no ads)",
+   "price": 109.99,
+   "covers": {
+    "hulu": 2,
+    "disney": 2,
+    "espn": 2
+   },
+   "src": "CSLIVE",
+   "confidence": "single",
+   "note": "Includes ~95 live channels."
+  },
+  {
+   "id": "sling-both",
+   "name": "Sling Orange & Blue",
+   "price": 65.99,
+   "covers": {
+    "slingorange": 1,
+    "slingblue": 1
+   },
+   "src": "CSLIVE",
+   "confidence": "single",
+   "note": "BudgetSeniors lists $60.99."
+  },
+  {
+   "id": "fubo-pro-incl",
+   "name": "Fubo Pro (includes Disney+, Hulu, ESPN Unlimited)",
+   "price": 84.99,
+   "covers": {
+    "fubo": 1,
+    "disney": 1,
+    "hulu": 1,
+    "espn": 2
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Fubo Pro and Elite include these apps with ads."
+  },
+  {
+   "id": "espn-foxone",
+   "name": "ESPN Unlimited + Fox One",
+   "price": 39.99,
+   "covers": {
+    "espn": 2,
+    "foxone": 1
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "credits": [
+    "amexPlat"
+   ]
+  }
+ ],
+ "accounts": [
+  {
+   "id": "amazonPrime",
+   "name": "Amazon Prime",
+   "group": "Memberships",
+   "kind": "membership",
+   "monthlyCost": 14.99,
+   "src": "SW"
+  },
+  {
+   "id": "walmartPlus",
+   "name": "Walmart+",
+   "group": "Memberships",
+   "kind": "membership",
+   "monthlyCost": 8.17,
+   "src": "CCW",
+   "note": "$98/yr. Also free delivery and fuel discounts. Sam's Club Plus includes it."
+  },
+  {
+   "id": "instacartPlus",
+   "name": "Instacart+",
+   "group": "Memberships",
+   "kind": "membership",
+   "monthlyCost": 8.25,
+   "src": "CCW",
+   "note": "$99/yr. Also free grocery delivery over the minimum."
+  },
+  {
+   "id": "krogerBoost",
+   "name": "Kroger Boost",
+   "group": "Memberships",
+   "kind": "membership",
+   "monthlyCost": 8.25,
+   "src": "CCW",
+   "note": "$99/yr. Also free grocery delivery."
+  },
+  {
+   "id": "verizonWireless",
+   "name": "Verizon myPlan (phone)",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "verizonHome",
+   "name": "Verizon Fios / 5G Home",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "tmoMore",
+   "name": "T-Mobile Experience More",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "tmoBeyond",
+   "name": "T-Mobile Experience Beyond",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "tmoHome",
+   "name": "T-Mobile Home Internet All-In",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "xfinity",
+   "name": "Xfinity Internet",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "spectrumTv",
+   "name": "Spectrum TV Select",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "cox",
+   "name": "Cox Internet",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "amexPlat",
+   "name": "Amex Platinum",
+   "group": "Credit cards",
+   "kind": "card",
+   "monthlyCost": 74.58,
+   "src": "CS",
+   "note": "$895 annual fee."
+  },
+  {
+   "id": "amexBcp",
+   "name": "Amex Blue Cash Preferred",
+   "group": "Credit cards",
+   "kind": "card",
+   "monthlyCost": 7.92,
+   "src": "CS",
+   "note": "$95 annual fee after year one. 6% back on US streaming."
+  },
+  {
+   "id": "cricket",
+   "name": "Cricket Supreme Unlimited",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "metro",
+   "name": "Metro by T-Mobile $60 Unlimited",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "totalWireless",
+   "name": "Total Wireless $60 plan",
+   "group": "Phone & internet",
+   "kind": "switch"
+  },
+  {
+   "id": "amexBce",
+   "name": "Amex Blue Cash Everyday",
+   "group": "Credit cards",
+   "kind": "card",
+   "monthlyCost": 0,
+   "src": "CCW",
+   "note": "No annual fee."
+  },
+  {
+   "id": "student",
+   "name": "College student",
+   "group": "Discounts you qualify for",
+   "kind": "eligibility"
+  },
+  {
+   "id": "militaryTeacher",
+   "name": "Military, teacher or first responder",
+   "group": "Discounts you qualify for",
+   "kind": "eligibility"
+  }
+ ],
+ "perks": [
+  {
+   "id": "prime-incl",
+   "name": "Prime Video (included with Prime)",
+   "requires": "amazonPrime",
+   "price": 0,
+   "covers": {
+    "prime": 1
+   },
+   "src": "SW",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "prime-adfree",
+   "name": "Prime Video ad-free add-on",
+   "requires": "amazonPrime",
+   "price": 4.99,
+   "covers": {
+    "prime": 2
+   },
+   "src": "SW",
+   "confidence": "confirmed"
+  },
+  {
+   "id": "walmart-paramount",
+   "name": "Paramount+ Essential (Walmart+ pick)",
+   "requires": "walmartPlus",
+   "exclusive": "walmartPick",
+   "price": 0,
+   "covers": {
+    "paramount": 1
+   },
+   "src": "EST",
+   "confidence": "estimate",
+   "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium."
+  },
+  {
+   "id": "walmart-peacock",
+   "name": "Peacock Premium (Walmart+ pick)",
+   "requires": "walmartPlus",
+   "exclusive": "walmartPick",
+   "price": 0,
+   "covers": {
+    "peacock": 1
+   },
+   "src": "EST",
+   "confidence": "estimate",
+   "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium."
+  },
+  {
+   "id": "instacart-peacock",
+   "name": "Peacock Premium (Instacart+ perk)",
+   "requires": "instacartPlus",
+   "price": 0,
+   "covers": {
+    "peacock": 1
+   },
+   "src": "EST",
+   "confidence": "estimate"
+  },
+  {
+   "id": "vz-disney",
+   "name": "Disney+ / Hulu / ESPN Select perk (Verizon, with ads)",
+   "requires": "verizonWireless",
+   "price": 12,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "espn": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "vz-netflix-max",
+   "name": "Netflix & HBO Max perk (Verizon, with ads)",
+   "requires": "verizonWireless",
+   "price": 13,
+   "covers": {
+    "netflix": 1,
+    "hbomax": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "vz-ytpremium",
+   "name": "YouTube Premium perk (Verizon)",
+   "requires": "verizonWireless",
+   "price": 10,
+   "covers": {
+    "ytpremium": 1
+   },
+   "src": "HSI",
+   "confidence": "single"
+  },
+  {
+   "id": "vzh-disney",
+   "name": "Disney+ / Hulu / ESPN Select perk (Verizon Home, with ads)",
+   "requires": "verizonHome",
+   "price": 12,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "espn": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "vzh-netflix-max",
+   "name": "Netflix & HBO Max perk (Verizon Home, with ads)",
+   "requires": "verizonHome",
+   "price": 13,
+   "covers": {
+    "netflix": 1,
+    "hbomax": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "tmo-home",
+   "name": "Hulu with ads + Paramount+ Essential (T-Mobile Home)",
+   "requires": "tmoHome",
+   "price": 0,
+   "covers": {
+    "hulu": 1,
+    "paramount": 1
+   },
+   "src": "HSI",
+   "confidence": "single"
+  },
+  {
+   "id": "xfinity-ss5",
+   "name": "Xfinity StreamSaver: Netflix, HBO Max, Peacock, Disney+, Hulu, Apple TV (with ads)",
+   "requires": "xfinity",
+   "price": 35,
+   "covers": {
+    "netflix": 1,
+    "hbomax": 1,
+    "peacock": 1,
+    "disney": 1,
+    "hulu": 1,
+    "appletv": 2
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Xfinity Internet customers, including internet-only."
+  },
+  {
+   "id": "spectrum-apps",
+   "name": "Streaming apps included with Spectrum TV Select",
+   "requires": "spectrumTv",
+   "price": 0,
+   "covers": {
+    "disney": 1,
+    "hulu": 1,
+    "hbomax": 1,
+    "peacock": 1,
+    "paramount": 1,
+    "espn": 2,
+    "discovery": 1
+   },
+   "src": "HSI",
+   "confidence": "single",
+   "note": "Disney+, Hulu and ESPN need a new account."
+  },
+  {
+   "id": "cox-max",
+   "name": "HBO Max Basic via Cox",
+   "requires": "cox",
+   "price": 7,
+   "covers": {
+    "hbomax": 1
+   },
+   "src": "HSI",
+   "confidence": "single"
+  },
+  {
+   "id": "cox-max-std",
+   "name": "HBO Max Standard via Cox",
+   "requires": "cox",
+   "price": 12,
+   "covers": {
+    "hbomax": 2
+   },
+   "src": "HSI",
+   "confidence": "single"
+  },
+  {
+   "id": "vz-disney-noads",
+   "name": "Disney+ / Hulu / ESPN Select perk (Verizon, no ads)",
+   "requires": "verizonWireless",
+   "price": 23,
+   "covers": {
+    "disney": 2,
+    "hulu": 2,
+    "espn": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "vz-appleone",
+   "name": "Apple One Individual perk (Verizon)",
+   "requires": "verizonWireless",
+   "price": 15,
+   "covers": {
+    "appletv": 2
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Also Apple Music, Arcade and iCloud+."
+  },
+  {
+   "id": "vz-foxone",
+   "name": "Fox One perk (Verizon)",
+   "requires": "verizonWireless",
+   "price": 15,
+   "covers": {
+    "foxone": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "xfinity-ss3",
+   "name": "Xfinity StreamSaver: Netflix, Peacock, Apple TV (with ads)",
+   "requires": "xfinity",
+   "price": 18,
+   "covers": {
+    "netflix": 1,
+    "peacock": 1,
+    "appletv": 2
+   },
+   "src": "BS",
+   "confidence": "single",
+   "note": "Xfinity Internet customers."
+  },
+  {
+   "id": "tmo-more-netflix",
+   "name": "Netflix Standard with ads (T-Mobile)",
+   "requires": "tmoMore",
+   "price": 0,
+   "covers": {
+    "netflix": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "tmo-more-apple",
+   "name": "Apple TV with T-Mobile discount",
+   "requires": "tmoMore",
+   "price": 4.99,
+   "covers": {
+    "appletv": 2
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "T-Mobile's Apple TV discount drops from $10 to $3 off on Jan 1, 2027."
+  },
+  {
+   "id": "tmo-beyond-incl",
+   "name": "Netflix with ads + Hulu with ads (T-Mobile)",
+   "requires": "tmoBeyond",
+   "price": 0,
+   "covers": {
+    "netflix": 1,
+    "hulu": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "tmo-beyond-apple",
+   "name": "Apple TV with T-Mobile discount",
+   "requires": "tmoBeyond",
+   "price": 4.99,
+   "covers": {
+    "appletv": 2
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "T-Mobile's Apple TV discount drops from $10 to $3 off on Jan 1, 2027."
+  },
+  {
+   "id": "cricket-max",
+   "name": "HBO Max with ads (Cricket)",
+   "requires": "cricket",
+   "price": 0,
+   "covers": {
+    "hbomax": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "metro-prime",
+   "name": "Amazon Prime (Metro)",
+   "requires": "metro",
+   "price": 0,
+   "covers": {
+    "prime": 1
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Includes Prime Video with ads plus Prime shipping."
+  },
+  {
+   "id": "total-disney",
+   "name": "Disney+ with ads (Total Wireless)",
+   "requires": "totalWireless",
+   "price": 0,
+   "covers": {
+    "disney": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "kroger-disney",
+   "name": "Disney+ with ads (Kroger Boost pick)",
+   "requires": "krogerBoost",
+   "price": 0,
+   "covers": {
+    "disney": 1
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Kroger Boost members pick Disney+, Hulu or ESPN.",
+   "exclusive": "krogerPick"
+  },
+  {
+   "id": "kroger-hulu",
+   "name": "Hulu with ads (Kroger Boost pick)",
+   "requires": "krogerBoost",
+   "price": 0,
+   "covers": {
+    "hulu": 1
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Kroger Boost members pick Disney+, Hulu or ESPN.",
+   "exclusive": "krogerPick"
+  },
+  {
+   "id": "kroger-espn",
+   "name": "ESPN with ads (Kroger Boost pick)",
+   "requires": "krogerBoost",
+   "price": 0,
+   "covers": {
+    "espn": 1
+   },
+   "src": "CCW",
+   "confidence": "single",
+   "note": "Kroger Boost members pick Disney+, Hulu or ESPN.",
+   "exclusive": "krogerPick"
+  },
+  {
+   "id": "prime-starz-hallmark",
+   "name": "Starz + Hallmark+ via Prime Video Channels",
+   "requires": "amazonPrime",
+   "price": 15,
+   "covers": {
+    "starz": 1,
+    "hallmark": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "stu-hulu",
+   "name": "Hulu with ads, student price",
+   "requires": "student",
+   "price": 1.99,
+   "covers": {
+    "hulu": 1
+   },
+   "src": "CTV",
+   "confidence": "single",
+   "note": "For as long as you're enrolled."
+  },
+  {
+   "id": "stu-spotify-hulu",
+   "name": "Spotify Premium Student with Hulu (with ads)",
+   "requires": "student",
+   "price": 6.99,
+   "covers": {
+    "hulu": 1
+   },
+   "src": "CTV",
+   "confidence": "single",
+   "note": "Also gets you Spotify Premium."
+  },
+  {
+   "id": "stu-duo",
+   "name": "Disney+ / Hulu with ads, student price",
+   "requires": "student",
+   "price": 6.49,
+   "covers": {
+    "disney": 1,
+    "hulu": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "stu-max",
+   "name": "HBO Max Basic with ads, student price",
+   "requires": "student",
+   "price": 5.49,
+   "covers": {
+    "hbomax": 1
+   },
+   "src": "CTV",
+   "confidence": "single",
+   "note": "Verified via UNiDAYS."
+  },
+  {
+   "id": "stu-para-ess",
+   "name": "Paramount+ Essential, student price",
+   "requires": "student",
+   "price": 4.5,
+   "covers": {
+    "paramount": 1
+   },
+   "src": "CTV",
+   "confidence": "single"
+  },
+  {
+   "id": "stu-para-prem",
+   "name": "Paramount+ Premium, student price",
+   "requires": "student",
+   "price": 6.99,
+   "covers": {
+    "paramount": 2
+   },
+   "src": "CTV",
+   "confidence": "single"
+  },
+  {
+   "id": "stu-peacock",
+   "name": "Peacock Premium, student price",
+   "requires": "student",
+   "price": 7.0,
+   "covers": {
+    "peacock": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "stu-prime",
+   "name": "Prime Student (includes Prime Video)",
+   "requires": "student",
+   "price": 7.49,
+   "covers": {
+    "prime": 1
+   },
+   "src": "CTV",
+   "confidence": "single",
+   "note": "Or $69/yr. Also Prime shipping."
+  },
+  {
+   "id": "stu-applemusic",
+   "name": "Apple Music Student (includes Apple TV)",
+   "requires": "student",
+   "price": 6.99,
+   "covers": {
+    "appletv": 2
+   },
+   "src": "CTV",
+   "confidence": "single",
+   "note": "Also Apple Music. Re-verify yearly."
+  },
+  {
+   "id": "mil-peacock",
+   "name": "Peacock Premium, military/teacher price",
+   "requires": "militaryTeacher",
+   "price": 8.0,
+   "covers": {
+    "peacock": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "mil-para-ess",
+   "name": "Paramount+ Essential, 50% off",
+   "requires": "militaryTeacher",
+   "price": 4.5,
+   "covers": {
+    "paramount": 1
+   },
+   "src": "CCW",
+   "confidence": "single"
+  },
+  {
+   "id": "mil-para-prem",
+   "name": "Paramount+ Premium, 50% off",
+   "requires": "militaryTeacher",
+   "price": 6.99,
+   "covers": {
+    "paramount": 2
+   },
+   "src": "CCW",
+   "confidence": "single"
+  }
+ ],
+ "cardCredits": [
+  {
+   "card": "amexPlat",
+   "monthly": 25,
+   "label": "Amex Platinum digital entertainment credit",
+   "note": "Enroll first; buy direct from the service.",
+   "src": "CS"
+  },
+  {
+   "card": "amexBcp",
+   "monthly": 10,
+   "label": "Amex Blue Cash Preferred Disney streaming credit",
+   "note": "Enroll first; Disney+, Hulu or ESPN bought direct.",
+   "src": "CS"
+  },
+  {
+   "card": "amexBce",
+   "monthly": 7,
+   "label": "Amex Blue Cash Everyday Disney streaming credit",
+   "note": "Enroll first; Disney+, Hulu or ESPN bought direct.",
+   "src": "CCW"
+  }
+ ],
+ "promos": [
+  {
+   "id": "bf-duo",
+   "name": "Disney+ / Hulu (with ads) for $4.99/mo",
+   "covers": {
+    "disney": 1,
+    "hulu": 1
+   },
+   "price": 4.99,
+   "regular": 12.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "New and returning subscribers",
+   "src": "TGBF"
+  },
+  {
+   "id": "bf-max",
+   "name": "HBO Max Basic via Prime Video Channels for $5.49/mo",
+   "covers": {
+    "hbomax": 1
+   },
+   "price": 5.49,
+   "regular": 10.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "Amazon Prime members",
+   "src": "TGBF"
+  },
+  {
+   "id": "bf-apple",
+   "name": "Apple TV for $6.99/mo",
+   "covers": {
+    "appletv": 2
+   },
+   "price": 6.99,
+   "regular": 14.99,
+   "months": 6,
+   "expires": "2026-11-30",
+   "who": "New and returning subscribers",
+   "src": "TGBF"
+  },
+  {
+   "id": "bf-paramount",
+   "name": "Paramount+ Premium for $2.99/mo",
+   "covers": {
+    "paramount": 2
+   },
+   "price": 2.99,
+   "regular": 13.99,
+   "months": 2,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "TGBF"
+  },
+  {
+   "id": "bf-peacock",
+   "name": "Peacock Premium for $9/mo",
+   "covers": {
+    "peacock": 1
+   },
+   "price": 9,
+   "regular": 12.99,
+   "months": 3,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-foxone",
+   "name": "Fox One for $5 the first month",
+   "covers": {
+    "foxone": 1
+   },
+   "price": 5,
+   "regular": 19.99,
+   "months": 1,
+   "expires": "2026-11-30",
+   "who": "New and returning subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-yttv",
+   "name": "YouTube TV for $60/mo",
+   "covers": {
+    "youtubetv": 1
+   },
+   "price": 60,
+   "regular": 82.99,
+   "months": 2,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-starz",
+   "name": "Starz for $12 for a year",
+   "covers": {
+    "starz": 1
+   },
+   "price": 1,
+   "regular": 9.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-shudder",
+   "name": "Shudder for $30 for a year",
+   "covers": {
+    "shudder": 1
+   },
+   "price": 2.5,
+   "regular": 6.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-hallmark",
+   "name": "Hallmark+ for $39 for a year",
+   "covers": {
+    "hallmark": 1
+   },
+   "price": 3.25,
+   "regular": 7.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "code": "JOLLYSAVINGS",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-frndly",
+   "name": "Frndly TV for $1/mo",
+   "covers": {
+    "frndly": 1
+   },
+   "price": 1,
+   "regular": 8.99,
+   "months": 3,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-mgm",
+   "name": "MGM+ for $1/mo on Roku",
+   "covers": {
+    "mgmplus": 1
+   },
+   "price": 1,
+   "regular": 7.99,
+   "months": 3,
+   "expires": "2026-11-30",
+   "who": "New subscribers on Roku",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-crunchy",
+   "name": "Crunchyroll Mega Fan for $5/mo",
+   "covers": {
+    "crunchyroll": 2
+   },
+   "price": 5,
+   "regular": 11.99,
+   "months": 6,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-britbox",
+   "name": "BritBox for $3/mo",
+   "covers": {
+    "britbox": 1
+   },
+   "price": 3,
+   "regular": 8.99,
+   "months": 2,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "bf-mhz",
+   "name": "MHz Choice 40% off for a year",
+   "covers": {
+    "mhz": 1
+   },
+   "price": 4.79,
+   "regular": 7.99,
+   "months": 12,
+   "expires": "2026-11-30",
+   "who": "New subscribers",
+   "src": "CCW",
+   "code": "HOLIDAY26",
+   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
+  },
+  {
+   "id": "para-annual30",
+   "name": "Paramount+ annual plan 30% off",
+   "covers": {
+    "paramount": 1
+   },
+   "price": 5.25,
+   "regular": 8.99,
+   "months": 12,
+   "expires": "2026-12-31",
+   "who": "New and returning subscribers",
+   "src": "CCW",
+   "code": "SAVEANNUAL30",
+   "note": "Not a holiday code; end date not stated."
+  }
+ ]
 }
