@@ -1,5 +1,25 @@
 # StreamSavvy
 
+<!-- site-summary:start -->
+<!-- This section is this project's card on https://mendus59.github.io and is copied there daily.
+     Keep it true of what's on main: one plain-text summary line (max 160 characters), then 1-6 short bullets.
+     See CLAUDE.md ("Site summary"). -->
+A US streaming deal finder that shows the cheapest mix of plans, bundles, perks and card credits for the services you already pay for or want to add.
+
+- Enter what you actually pay for each plan or bundle, including ones you get free or at a promo price.
+- Tick the memberships, phone carriers, internet providers and credit cards you have, like Amazon Prime, Walmart+, Verizon, T-Mobile, Xfinity or Amex.
+- Add services you're thinking about and see what they would really cost you.
+- Get a keep, switch and cancel plan with your new monthly total and yearly savings.
+- See other ways to save, such as ad-supported tiers, annual billing and limited-time promos.
+- Every price is dated and cited to a source, with a dot showing how well it is confirmed.
+<!-- site-summary:end -->
+
+<!-- site-icon: favicon.svg -->
+<!-- site-screenshot: docs/screenshot.jpg -->
+![Screenshot of StreamSavvy](docs/screenshot.jpg)
+
+**Live site:** https://mendus59.github.io/StreamSavvy/
+
 Find cheaper ways to pay for the streaming services you already have, or the cheapest way to add new ones.
 
 - Enter what you pay for each plan or bundle.
@@ -10,7 +30,7 @@ The app finds the lowest-cost mix of plans, bundles, perks and card credits that
 
 ## Running it
 
-It's a static site: `index.html` + `data.json`, no build step. Served by GitHub Pages from `main`. Locally: `python3 -m http.server` and open http://localhost:8000.
+It's a static site: `index.html` + `data.json`, no build step. Deployed to GitHub Pages from `main` by the `Deploy to GitHub Pages` workflow. Locally: `python3 -m http.server` and open http://localhost:8000.
 
 ## Updating prices
 
