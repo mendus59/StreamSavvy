@@ -1,7 +1,7 @@
 # StreamSavvy
 
 <!-- site-summary:start -->
-<!-- This section is this project's card on https://mendus59.github.io and is copied there daily.
+<!-- This section is this project's card on https://patmendus.com and is copied there daily.
      Keep it true of what's on main: one plain-text summary line (max 160 characters), then 1-6 short bullets.
      See CLAUDE.md ("Site summary"). -->
 A US streaming deal finder that shows the cheapest mix of plans, bundles, perks and card credits for the services you already pay for or want to add.
@@ -18,7 +18,7 @@ A US streaming deal finder that shows the cheapest mix of plans, bundles, perks 
 <!-- site-screenshot: docs/screenshot.jpg -->
 ![Screenshot of StreamSavvy](docs/screenshot.jpg)
 
-**Live site:** https://mendus59.github.io/StreamSavvy/
+**Live site:** https://patmendus.com/StreamSavvy/
 
 Find cheaper ways to pay for the streaming services you already have, or the cheapest way to add new ones.
 
