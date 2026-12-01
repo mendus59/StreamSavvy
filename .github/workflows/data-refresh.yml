@@ -1,0 +1,108 @@
+name: Monthly data refresh
+
+# Researches current US streaming prices, bundles, perks and promos with Claude,
+# updates data.json, and merges the change. Runs on the 1st of each month and on demand.
+# Needs a repository secret: ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN).
+
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Name this run
+        id: meta
+        run: |
+          echo "month=$(date -u +'%B %Y')" >> "$GITHUB_OUTPUT"
+          echo "branch=data-refresh-$(date -u +'%Y-%m')" >> "$GITHUB_OUTPUT"
+          echo "today=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Research and update prices
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --max-turns 250
+            --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Grep,Bash(node scripts/validate-data.mjs),Bash(python3:*),Bash(jq:*),Bash(git diff:*)"
+          prompt: |
+            Today is ${{ steps.meta.outputs.today }}. You are refreshing the pricing data for StreamSavvy, a US streaming deal finder.
+            All of its data is in data.json. The schema is described in README.md under "Updating prices".
+
+            Follow steps 2 to 6 of docs/UPDATING.md:
+            - Check every price in data.json against current sources, using web search and fetch. Prefer the provider's own site.
+            - Look widely for new services, tiers, bundles, perks and promos, including niche ones.
+            - Delete expired promos, and add current promos that have real end dates.
+            - Set meta.asOf to ${{ steps.meta.outputs.today }}.
+            - Run `node scripts/validate-data.mjs` and fix anything it reports.
+
+            Rules:
+            - Only edit data.json. You may also edit the site-summary block in README.md if the service count it states changed.
+            - Do not run git commit, push, or create a PR. Later steps of this workflow do that.
+            - If you can't find a credible current source for an item, leave it unchanged. Never guess.
+
+            When you finish, write a short Markdown summary to ${{ runner.temp }}/refresh-summary.md. It should cover:
+            - How many prices changed.
+            - Each price change, written as old → new.
+            - Anything added or removed.
+            - Promos that expired and promos that were added.
+
+      - name: Validate data
+        run: node scripts/validate-data.mjs
+
+      - name: Commit, open a PR and merge it
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.meta.outputs.branch }}
+          MONTH: ${{ steps.meta.outputs.month }}
+          SUMMARY_FILE: ${{ runner.temp }}/refresh-summary.md
+        run: |
+          if git diff --quiet; then echo "No changes found this month."; exit 0; fi
+          [ -f "$SUMMARY_FILE" ] || echo "Automated monthly data refresh." > "$SUMMARY_FILE"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data.json README.md
+          git commit -m "Monthly data refresh: $MONTH"
+          git push -f origin "$BRANCH"
+          if gh pr create --base main --head "$BRANCH" --title "Monthly data refresh: $MONTH" --body-file "$SUMMARY_FILE" --assignee "${{ github.repository_owner }}"; then
+            gh pr merge "$BRANCH" --squash --delete-branch
+          else
+            echo "::warning::Couldn't open a PR (turn on 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General). Pushing to main instead."
+            git push origin "HEAD:main"
+            git push origin --delete "$BRANCH" || true
+          fi
+          {
+            echo "## Monthly data refresh: $MONTH"
+            cat "$SUMMARY_FILE"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy the updated site
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Pushes made with the workflow token don't trigger other workflows, so start the deploy directly.
+        run: gh workflow run pages.yml --ref main

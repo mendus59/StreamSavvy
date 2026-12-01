@@ -1,6 +1,6 @@
 # Monthly price and deals refresh
 
-A scheduled Claude task runs this on the 1st of each month. A person can follow the same steps.
+The `Monthly data refresh` GitHub workflow (`.github/workflows/data-refresh.yml`) runs this on the 1st of each month, and you can start it any time from the Actions tab. Claude Code does steps 2 to 6 inside the workflow. The workflow then validates the data, opens a PR, merges it and redeploys the site. It needs an `ANTHROPIC_API_KEY` (or `CLAUDE_CODE_OAUTH_TOKEN`) repository secret. A person can also follow the steps by hand.
 
 1. Branch from `main`, named `data-refresh-YYYY-MM`.
 2. Research current US prices with web search. For each entry in `data.json`, check the price and plan names. Use at least two recent sources where possible, the provider's own site first.
@@ -21,4 +21,4 @@ A scheduled Claude task runs this on the 1st of each month. A person can follow 
 6. Run `node scripts/validate-data.mjs` and fix anything it reports.
 7. Open the app locally (`python3 -m http.server`) and check that the example setup loads without console errors.
 8. If anything a user can see or do changed, update the README site summary (see CLAUDE.md).
-9. Open a PR titled `Monthly data refresh: <Month YYYY>`. List what changed: price changes (old → new), additions, removals and expired promos. Then squash-merge it. Patrick asked for changes to merge automatically until he says otherwise.
+9. Open a PR titled `Monthly data refresh: <Month YYYY>`. List what changed: price changes (old → new), additions, removals and expired promos. Then squash-merge it. Patrick asked for changes to merge automatically until he says otherwise. The workflow does this step for you.
