@@ -2,7 +2,7 @@
  "meta": {
   "region": "US",
   "currency": "USD",
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-01",
   "notes": "List prices before tax. level: 1 = with ads / basic tier, 2 = ad-free / standard, 3 = premium (4K etc.). A plan covers a need when its level is at or above the level needed. confidence: confirmed = 2+ sources agree, single = one source, estimate = not yet verified against a source. kind on accounts: membership (has a fee), switch (carrier/ISP, plan price not counted), card (annual fee), eligibility (student etc., no fee).",
   "sources": {
    "SW": {
@@ -79,6 +79,61 @@
     "name": "Variety via AOL: Dropout Superfan tier",
     "url": "https://www.aol.com/articles/dropout-ceo-launching-higher-priced-191212388.html",
     "date": "2026"
+   },
+   "TTH": {
+    "name": "TheTechHacker: every streaming price increase in 2026",
+    "url": "https://thetechhacker.com/2026/11/23/streaming-price-increases-2026-how-to-pay-less/",
+    "date": "2026-11-23"
+   },
+   "HTG": {
+    "name": "How-To Geek: streaming services that got more expensive in 2026",
+    "url": "https://www.howtogeek.com/streaming-services-prices-more-expensive-2026/",
+    "date": "2026-10-06"
+   },
+   "9TO5": {
+    "name": "9to5Google: YouTube Premium US price increase",
+    "url": "https://9to5google.com/2026/04/10/youtube-premium-us-price-hike/",
+    "date": "2026-04-10"
+   },
+   "NERD": {
+    "name": "Nerdist: Crunchyroll price changes",
+    "url": "https://nerdist.com/article/crunchyroll-announces-price-changes-2026",
+    "date": "2026-03-03"
+   },
+   "PRICER": {
+    "name": "ThePricer: how much Nebula costs",
+    "url": "https://www.thepricer.org/how-much-does-nebula-cost/",
+    "date": "2026-11-08"
+   },
+   "SLING": {
+    "name": "Sling TV (sling.com)",
+    "url": "https://www.sling.com/",
+    "date": "2026-12-01"
+   },
+   "PHILO": {
+    "name": "Philo (philo.com)",
+    "url": "https://www.philo.com/",
+    "date": "2026-12-01"
+   },
+   "WMT": {
+    "name": "Walmart: Walmart+ streaming choice",
+    "url": "https://corporate.walmart.com/news/2025/09/01/walmart-plus-celebrates-5th-anniversary-with-expanded-video-streaming-choices",
+    "date": "2025-09-01"
+   },
+   "ICART": {
+    "name": "Instacart+: Peacock included",
+    "url": "https://www.instacart.com/peacock",
+    "date": "2026-12-01"
+   },
+   "SENAL": {
+    "name": "Senal News: Prime Video five-service bundle",
+    "url": "https://senalnews.com/en/digital/prime-video-launched-a-five-service-streaming-bundle-in-the-united-states/amp",
+    "date": "2026-09-16"
+   },
+   "NBCCM": {
+    "name": "NBC Select: Cyber Monday streaming deals",
+    "url": "https://www.nbcnews.com/select/shopping/cyber-monday-streaming-deals-2026-rcna611909",
+    "date": "2026-11-30"
    }
   }
  },
@@ -354,17 +409,18 @@
      "id": "ytpremium-ind",
      "name": "Individual",
      "level": 1,
-     "price": 13.99,
-     "src": "EST",
-     "confidence": "estimate"
+     "price": 15.99,
+     "src": "9TO5",
+     "confidence": "confirmed",
+     "annual": 159.99
     },
     {
      "id": "ytpremium-fam",
      "name": "Family",
      "level": 2,
-     "price": 22.99,
-     "src": "EST",
-     "confidence": "estimate"
+     "price": 26.99,
+     "src": "9TO5",
+     "confidence": "confirmed"
     }
    ],
    "category": "Video & creators"
@@ -433,9 +489,10 @@
      "name": "Nebula",
      "level": 1,
      "price": 6.0,
-     "src": "EST",
-     "confidence": "estimate",
-     "annual": 60.0
+     "src": "PRICER",
+     "confidence": "single",
+     "annual": 60.0,
+     "note": "$30/yr through a creator's link."
     }
    ]
   },
@@ -448,25 +505,27 @@
      "id": "crunchyroll-fan",
      "name": "Fan",
      "level": 1,
-     "price": 7.99,
-     "src": "AGM",
-     "confidence": "single"
+     "price": 9.99,
+     "src": "NERD",
+     "confidence": "confirmed",
+     "annual": 66.99,
+     "note": "Annual Fan plan at $66.99 is a limited-time offer."
     },
     {
      "id": "crunchyroll-mega",
      "name": "Mega Fan",
      "level": 2,
-     "price": 11.99,
-     "src": "EST",
-     "confidence": "estimate"
+     "price": 13.99,
+     "src": "NERD",
+     "confidence": "confirmed"
     },
     {
      "id": "crunchyroll-ult",
      "name": "Ultimate Fan",
      "level": 3,
-     "price": 15.99,
-     "src": "EST",
-     "confidence": "estimate"
+     "price": 17.99,
+     "src": "NERD",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -707,7 +766,7 @@
      "name": "Sling Orange",
      "level": 1,
      "price": 45.99,
-     "src": "CSLIVE",
+     "src": "SLING",
      "confidence": "confirmed"
     }
    ]
@@ -721,10 +780,10 @@
      "id": "slingblue",
      "name": "Sling Blue",
      "level": 1,
-     "price": 50.99,
-     "src": "CSLIVE",
-     "confidence": "single",
-     "note": "BudgetSeniors lists $45.99"
+     "price": 45.99,
+     "src": "SLING",
+     "confidence": "confirmed",
+     "note": "CompareSubscriptions still lists $50.99. Price can vary by ZIP code."
     }
    ]
   },
@@ -737,10 +796,10 @@
      "id": "fubo-pro",
      "name": "Pro",
      "level": 1,
-     "price": 84.99,
-     "src": "CSLIVE",
-     "confidence": "single",
-     "note": "Sources range $73.99 to $88.99"
+     "price": 88.99,
+     "src": "TTH",
+     "confidence": "confirmed",
+     "note": "CompareSubscriptions (June figures) lists $84.99."
     }
    ]
   },
@@ -769,9 +828,9 @@
      "name": "Philo",
      "level": 1,
      "price": 25.0,
-     "src": "AGMLIVE",
-     "confidence": "single",
-     "note": "Another source says $33"
+     "src": "PHILO",
+     "confidence": "confirmed",
+     "note": "Philo Bundle+ is $33/mo."
     }
    ]
   },
@@ -821,8 +880,8 @@
     "amexBcp",
     "amexBce"
    ],
-   "src": "SW",
-   "confidence": "single"
+   "src": "HTG",
+   "confidence": "confirmed"
   },
   {
    "id": "trio-max-ads",
@@ -872,9 +931,8 @@
     "amexBcp",
     "amexBce"
    ],
-   "src": "ST",
-   "confidence": "single",
-   "note": "Sources disagree ($20 vs $21.99). Using the higher price."
+   "src": "HTG",
+   "confidence": "confirmed"
   },
   {
    "id": "trio-espn-unl-ads",
@@ -972,14 +1030,14 @@
   {
    "id": "sling-both",
    "name": "Sling Orange & Blue",
-   "price": 65.99,
+   "price": 60.99,
    "covers": {
     "slingorange": 1,
     "slingblue": 1
    },
-   "src": "CSLIVE",
-   "confidence": "single",
-   "note": "BudgetSeniors lists $60.99."
+   "src": "SLING",
+   "confidence": "confirmed",
+   "note": "CompareSubscriptions lists about $65.99."
   },
   {
    "id": "fubo-pro-incl",
@@ -1184,8 +1242,8 @@
    "covers": {
     "paramount": 1
    },
-   "src": "EST",
-   "confidence": "estimate",
+   "src": "WMT",
+   "confidence": "single",
    "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium."
   },
   {
@@ -1197,8 +1255,8 @@
    "covers": {
     "peacock": 1
    },
-   "src": "EST",
-   "confidence": "estimate",
+   "src": "WMT",
+   "confidence": "single",
    "note": "Walmart+ members choose Paramount+ Essential or Peacock Premium."
   },
   {
@@ -1209,8 +1267,9 @@
    "covers": {
     "peacock": 1
    },
-   "src": "EST",
-   "confidence": "estimate"
+   "src": "ICART",
+   "confidence": "single",
+   "note": "Peacock Premium only, not Premium Plus. US members; one per membership."
   },
   {
    "id": "vz-disney",
@@ -1661,6 +1720,21 @@
    },
    "src": "CCW",
    "confidence": "single"
+  },
+  {
+   "id": "prime-5pack",
+   "name": "AMC+, BritBox, MGM+, PBS Masterpiece and Starz via Prime Video Channels",
+   "requires": "amazonPrime",
+   "price": 29.99,
+   "covers": {
+    "amcplus": 1,
+    "britbox": 1,
+    "mgmplus": 1,
+    "starz": 1
+   },
+   "src": "SENAL",
+   "confidence": "single",
+   "note": "Prime Video Channels bundle launched September 2026. Also includes PBS Masterpiece."
   }
  ],
  "cardCredits": [
@@ -1688,215 +1762,6 @@
  ],
  "promos": [
   {
-   "id": "bf-duo",
-   "name": "Disney+ / Hulu (with ads) for $4.99/mo",
-   "covers": {
-    "disney": 1,
-    "hulu": 1
-   },
-   "price": 4.99,
-   "regular": 12.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "New and returning subscribers",
-   "src": "TGBF"
-  },
-  {
-   "id": "bf-max",
-   "name": "HBO Max Basic via Prime Video Channels for $5.49/mo",
-   "covers": {
-    "hbomax": 1
-   },
-   "price": 5.49,
-   "regular": 10.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "Amazon Prime members",
-   "src": "TGBF"
-  },
-  {
-   "id": "bf-apple",
-   "name": "Apple TV for $6.99/mo",
-   "covers": {
-    "appletv": 2
-   },
-   "price": 6.99,
-   "regular": 14.99,
-   "months": 6,
-   "expires": "2026-11-30",
-   "who": "New and returning subscribers",
-   "src": "TGBF"
-  },
-  {
-   "id": "bf-paramount",
-   "name": "Paramount+ Premium for $2.99/mo",
-   "covers": {
-    "paramount": 2
-   },
-   "price": 2.99,
-   "regular": 13.99,
-   "months": 2,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "TGBF"
-  },
-  {
-   "id": "bf-peacock",
-   "name": "Peacock Premium for $9/mo",
-   "covers": {
-    "peacock": 1
-   },
-   "price": 9,
-   "regular": 12.99,
-   "months": 3,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-foxone",
-   "name": "Fox One for $5 the first month",
-   "covers": {
-    "foxone": 1
-   },
-   "price": 5,
-   "regular": 19.99,
-   "months": 1,
-   "expires": "2026-11-30",
-   "who": "New and returning subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-yttv",
-   "name": "YouTube TV for $60/mo",
-   "covers": {
-    "youtubetv": 1
-   },
-   "price": 60,
-   "regular": 82.99,
-   "months": 2,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-starz",
-   "name": "Starz for $12 for a year",
-   "covers": {
-    "starz": 1
-   },
-   "price": 1,
-   "regular": 9.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-shudder",
-   "name": "Shudder for $30 for a year",
-   "covers": {
-    "shudder": 1
-   },
-   "price": 2.5,
-   "regular": 6.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-hallmark",
-   "name": "Hallmark+ for $39 for a year",
-   "covers": {
-    "hallmark": 1
-   },
-   "price": 3.25,
-   "regular": 7.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "code": "JOLLYSAVINGS",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-frndly",
-   "name": "Frndly TV for $1/mo",
-   "covers": {
-    "frndly": 1
-   },
-   "price": 1,
-   "regular": 8.99,
-   "months": 3,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-mgm",
-   "name": "MGM+ for $1/mo on Roku",
-   "covers": {
-    "mgmplus": 1
-   },
-   "price": 1,
-   "regular": 7.99,
-   "months": 3,
-   "expires": "2026-11-30",
-   "who": "New subscribers on Roku",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-crunchy",
-   "name": "Crunchyroll Mega Fan for $5/mo",
-   "covers": {
-    "crunchyroll": 2
-   },
-   "price": 5,
-   "regular": 11.99,
-   "months": 6,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-britbox",
-   "name": "BritBox for $3/mo",
-   "covers": {
-    "britbox": 1
-   },
-   "price": 3,
-   "regular": 8.99,
-   "months": 2,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
-   "id": "bf-mhz",
-   "name": "MHz Choice 40% off for a year",
-   "covers": {
-    "mhz": 1
-   },
-   "price": 4.79,
-   "regular": 7.99,
-   "months": 12,
-   "expires": "2026-11-30",
-   "who": "New subscribers",
-   "src": "CCW",
-   "code": "HOLIDAY26",
-   "note": "End date not stated; Black Friday deals usually end after Cyber Monday."
-  },
-  {
    "id": "para-annual30",
    "name": "Paramount+ annual plan 30% off",
    "covers": {
@@ -1910,6 +1775,49 @@
    "src": "CCW",
    "code": "SAVEANNUAL30",
    "note": "Not a holiday code; end date not stated."
+  },
+  {
+   "id": "yttv-60",
+   "name": "YouTube TV for $60/mo",
+   "covers": {
+    "youtubetv": 1
+   },
+   "price": 60,
+   "regular": 82.99,
+   "months": 2,
+   "expires": "2026-12-02",
+   "who": "New subscribers",
+   "src": "NBCCM",
+   "note": "NBC Select says this runs through December 2."
+  },
+  {
+   "id": "mgm-prime-199",
+   "name": "MGM+ via Prime Video Channels for $1.99/mo",
+   "covers": {
+    "mgmplus": 1
+   },
+   "price": 1.99,
+   "regular": 7.99,
+   "months": 2,
+   "expires": "2026-12-03",
+   "who": "Amazon Prime members",
+   "src": "NBCCM",
+   "note": "NBC Select says through December 3; other outlets said it ended Nov 30."
+  },
+  {
+   "id": "foxone-annual99",
+   "name": "Fox One for $99 for a year",
+   "covers": {
+    "foxone": 1
+   },
+   "price": 8.25,
+   "regular": 19.99,
+   "months": 12,
+   "expires": "2026-12-31",
+   "who": "New and returning subscribers",
+   "src": "CCW",
+   "code": "IRRAQ4KT",
+   "note": "No end date stated; set to the end of the month."
   }
  ]
 }
