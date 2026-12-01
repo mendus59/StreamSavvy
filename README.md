@@ -34,7 +34,7 @@ It's a static site: `index.html` + `data.json`, no build step. Deployed to GitHu
 
 ## Updating prices
 
-All pricing lives in `data.json` (US only). It's refreshed monthly by a scheduled task that follows [docs/UPDATING.md](docs/UPDATING.md). Check your edits with `node scripts/validate-data.mjs`.
+All pricing lives in `data.json` (US only). It's refreshed monthly by the `Monthly data refresh` GitHub workflow, which follows [docs/UPDATING.md](docs/UPDATING.md) and needs an `ANTHROPIC_API_KEY` repository secret. Check your edits with `node scripts/validate-data.mjs`.
 
 - `meta.asOf` — the date prices were last checked. Bump it when you update.
 - `meta.sources` — where prices came from. Each item references one by key in `src`.
